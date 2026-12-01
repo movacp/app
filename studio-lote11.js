@@ -4821,6 +4821,10 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
 .ddm .d-wsh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 12px}.ddm .d-wsh h1{font-size:28px;font-weight:800}
 .ddm .d-lang{display:flex;background:#fff;border-radius:999px;padding:4px;box-shadow:inset 0 0 0 1.5px var(--d-line)}.ddm .d-lang a{border-radius:999px;padding:7px 12px;font-weight:800;font-size:12.5px;color:var(--d-ink3)}.ddm .d-lang a.on{background:var(--d-ink);color:#fff}
 .ddm .d-done{display:none;margin-top:14px;background:var(--d-ink);color:#fff;border-radius:22px;padding:14px 16px;font-weight:700}.ddm .d-done.on{display:block}
+.ddm .d-finish{display:block;width:100%;margin-top:14px;min-height:52px;border:0;border-radius:999px;background:var(--d-ink,#15192B);color:#fff;font:800 16px/1 'Plus Jakarta Sans',system-ui,sans-serif;box-shadow:0 5px 0 #D3F36B;cursor:pointer}
+.ddm .d-finish:active{transform:translateY(3px);box-shadow:0 2px 0 #D3F36B}
+.ddm .d-fmsg{display:none;margin-top:12px;border-radius:18px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.4;background:#FFF1F6;color:var(--d-ink,#15192B)}
+.ddm .d-fmsg.on{display:block}.ddm .d-fmsg.ok{background:#F1FBD8}
 .ddm .d-note{font-size:13px;color:var(--d-ink3);margin:16px 4px 0;line-height:1.45}
 .ddm :focus-visible{outline:3px solid var(--d-purple);outline-offset:2px}
 .pv-card .art img.ddm-home{width:100%;height:100%;object-fit:cover;display:block}`;
@@ -4949,12 +4953,29 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
       html: `<div class="ddm" lang="${es ? "es" : "en"}">      <div class="d-wsh"><h1>${es ? "Navidad" : "Christmas"}${stg ? ` <small style="font-size:15px;font-weight:700;color:var(--d-ink3)">· ${esc(ws.label)}</small>` : ""}</h1><div class="d-lang"><a href="#/holidays/sopa/${via ? "auto-" : stg}en" class="${es ? "" : "on"}">EN</a><a href="#/holidays/sopa/${via ? "auto-" : stg}es" class="${es ? "on" : ""}">ES</a></div></div>
       <div class="d-wsbox"><div class="d-ws${N > 11 ? " big" : ""}" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${res.g.flat().map((ch, i) => `<span data-i="${i}">${ch}</span>`).join("")}</div>
       <div class="d-bank">${res.placed.map((p) => p.w).sort().map((w) => `<span data-w="${esc(w)}">${esc(w)}</span>`).join("")}</div>
-      <div class="d-done" aria-live="polite">${es ? "¡Encontraste todas las palabras!" : "You found all the words!"}</div></div>
+      <div class="d-done" aria-live="polite">${es ? "¡Encontraste todas las palabras!" : "You found all the words!"}</div>
+      <button class="d-finish" type="button">${es ? "Terminar" : "Finish"}</button><div class="d-fmsg" aria-live="polite"></div></div>
       <p class="d-note">${es ? "Desliza el dedo sobre las letras para encontrar cada palabra. Al encontrarla, se pinta de color y la escuchas." : "Slide your finger over the letters to find each word. When you find it, it lights up and you hear it."}</p>
       <div class="d-links"><a href="#/wordsearch/ddm-${lang}">${es ? "Imprimir esta sopa de letras" : "Print this WordSearch"}</a></div></div>`,
       mount(root) {
         const grid = root.querySelector(".d-ws"), cells = [...grid.children], found = new Set();
         let start = null, path = [], col = 0;
+        const fbtn = root.querySelector(".d-finish"), fmsg = root.querySelector(".d-fmsg"), total = res.placed.length;
+        let savedN = -1;
+        const say = (t, ok) => { fmsg.textContent = t; fmsg.className = "d-fmsg on" + (ok ? " ok" : ""); };
+        const saveWs = (auto) => {
+          const A = window.MovaAuth, u = A && A.user && A.user();
+          if (!u) { if (!auto) { say(es ? "Inicia sesión con tu usuario MOVA para guardar tu avance." : "Log in with your MOVA account to save your progress."); try { A && A.login && A.login(); } catch (e) {} } return; }
+          if (!found.size) { say(es ? "Encuentra al menos una palabra antes de terminar." : "Find at least one word before you finish."); return; }
+          if (savedN === found.size) { if (!auto) say(es ? `Tu avance ya está guardado: ${found.size} de ${total} palabras.` : `Your progress is already saved: ${found.size} of ${total} words.`, true); return; }
+          savedN = found.size; const n = found.size;
+          let p; try { p = A.save("season", "h:sopa/" + key, n, total, { kind: "wordsearch", ws: lang, finished: true, words: [...found] }); } catch (e) {}
+          const done = n === total;
+          say(es ? (done ? `¡Listo! Guardamos tu avance: ${n} de ${total} palabras.` : `Guardamos tu avance: ${n} de ${total} palabras. ¡Buen trabajo!`) : (done ? `All set! Your progress was saved: ${n} of ${total} words.` : `Progress saved: ${n} of ${total} words. Great job!`), true);
+          fbtn.textContent = es ? "Avance guardado ✓" : "Saved ✓";
+          if (p && p.then) p.then((ok) => { if (ok === false) say(es ? "Sin conexión: tu avance se guardará en cuanto vuelva el internet." : "You're offline: your progress will be saved when you're back online.", true); });
+        };
+        fbtn.addEventListener("click", () => saveWs(false));
         const at = (e) => { const t = document.elementFromPoint(e.clientX, e.clientY); return t && t.dataset && t.dataset.i !== undefined && grid.contains(t) ? +t.dataset.i : null; };
         const line = (a, b) => { const r0 = Math.floor(a / N), c0 = a % N, r1 = Math.floor(b / N), c1 = b % N; if (!(r0 === r1 || c0 === c1 || Math.abs(r1 - r0) === Math.abs(c1 - c0))) return [a]; const dr = Math.sign(r1 - r0), dc = Math.sign(c1 - c0), len = Math.max(Math.abs(r1 - r0), Math.abs(c1 - c0)), o = []; for (let i = 0; i <= len; i++) o.push((r0 + dr * i) * N + c0 + dc * i); return o; };
         const paint = () => cells.forEach((c, i) => c.classList.toggle("sel", path.includes(i)));
@@ -4962,12 +4983,12 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
         grid.addEventListener("pointermove", (e) => { if (start === null) return; const i = at(e); if (i !== null) { path = line(start, i); paint(); } });
         const end = () => {
           if (start === null) return;
-          const key = path.join(), hit = res.placed.find((p) => !found.has(p.w) && (p.cells.join() === key || p.cells.slice().reverse().join() === key));
+          const pk = path.join(), hit = res.placed.find((p) => !found.has(p.w) && (p.cells.join() === pk || p.cells.slice().reverse().join() === pk));
           if (hit) {
-            found.add(hit.w); const c = "f" + (col++ % 5); hit.cells.forEach((i) => cells[i].classList.add(c));
+            found.add(hit.w); if (savedN >= 0) { fbtn.textContent = es ? "Terminar" : "Finish"; fmsg.className = "d-fmsg"; } const c = "f" + (col++ % 5); hit.cells.forEach((i) => cells[i].classList.add(c));
             const b = root.querySelector(`.d-bank [data-w="${hit.w}"]`); if (b) b.classList.add("got");
             if (es) { const a = ddmPlay(ddmWord(hit.w)); a.onerror = () => { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(hit.w); u.lang = "es-MX"; u.rate = .85; u.movaGender = "f"; speechSynthesis.cancel(); speechSynthesis.speak(u); } }; a.play().catch(() => {}); } else if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(hit.w); u.lang = "en-US"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-            if (found.size === res.placed.length) { root.querySelector(".d-done").classList.add("on"); try { if (window.MovaAuth && window.MovaAuth.save) window.MovaAuth.save("season", "h:sopa/" + key, res.placed.length, res.placed.length, { kind: "wordsearch", ws: lang }); } catch (e) {} }
+            if (found.size === res.placed.length) { root.querySelector(".d-done").classList.add("on"); saveWs(true); }
           }
           start = null; path = []; paint();
         };
