@@ -4732,7 +4732,14 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
   WS.length = 0;
   WS.push(
     { id: "ddm-en", stage: "en", label: "English", level: "Kids · Children", lang: "en", size: 11, dirs: [[0, 1], [1, 0], [1, 1]], words: ["santa", "reindeer", "snowman", "gift", "star", "bells", "sleigh", "stocking", "cookies"] },
-    { id: "ddm-es", stage: "es", label: "Español", level: "1° a 6°", lang: "es", size: 11, dirs: [[0, 1], [1, 0], [1, 1]], words: ["regalo", "estrella", "posada", "villancico", "nieve", "pastorela", "ponche", "esfera", "pino"] }
+    { id: "ddm-es", stage: "es", label: "Español", level: "1° a 6°", lang: "es", size: 11, dirs: [[0, 1], [1, 0], [1, 1]], words: ["regalo", "estrella", "posada", "villancico", "nieve", "pastorela", "ponche", "esfera", "pino"] },
+    /* Por etapa: Kids (fácil, horizontal y vertical), Children (con diagonales), Teens (en todas direcciones, también al revés) */
+    { id: "ddm-k-en", stage: "k", label: "MOVA Kids", level: "Kids", lang: "en", size: 9, dirs: [[0, 1], [1, 0]], words: ["star", "gift", "tree", "bell", "snow", "elf", "santa"] },
+    { id: "ddm-c-en", stage: "c", label: "MOVA Children", level: "Children", lang: "en", size: 11, dirs: [[0, 1], [1, 0], [1, 1]], words: ["reindeer", "snowman", "stocking", "sleigh", "cookies", "candle", "wreath", "ornament", "gift"] },
+    { id: "ddm-t-en", stage: "t", label: "MOVA Teens", level: "Teens", lang: "en", size: 13, dirs: [[0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1], [-1, 1]], words: ["mistletoe", "gingerbread", "celebration", "tradition", "chimney", "fireplace", "carol", "wrapping", "generosity", "decorate"] },
+    { id: "ddm-k-es", stage: "k", label: "MOVA Kids", level: "Kids", lang: "es", size: 9, dirs: [[0, 1], [1, 0]], words: ["pino", "nieve", "regalo", "luces", "campana", "estrella", "ponche"] },
+    { id: "ddm-c-es", stage: "c", label: "MOVA Children", level: "Children", lang: "es", size: 11, dirs: [[0, 1], [1, 0], [1, 1]], words: ["posada", "piñata", "aguinaldo", "pastorela", "esfera", "nochebuena", "buñuelo", "corona", "villancico"] },
+    { id: "ddm-t-es", stage: "t", label: "MOVA Teens", level: "Teens", lang: "es", size: 13, dirs: [[0, 1], [1, 0], [1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1], [-1, 1]], words: ["peregrinos", "nacimiento", "generosidad", "aguinaldo", "solidaridad", "villancico", "nochebuena", "pastorela", "tradicion", "convivio"] }
   );
   /* Dibujos para colorear */
   COLOR.length = 0;
@@ -4807,7 +4814,8 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
 .ddm .d-wsbox{background:#fff;border-radius:28px;padding:16px;box-shadow:0 1px 0 var(--d-line);max-width:520px}
 .ddm .d-ws{display:grid;gap:4px;touch-action:none;user-select:none;-webkit-user-select:none}
 .ddm .d-ws span{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;background:var(--d-paper);font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:clamp(14px,4.3vw,20px);color:var(--d-ink);transition:background .15s}
-.ddm .d-ws span.sel{background:var(--d-lav)}.ddm .d-ws span.f0{background:#FFD9A8}.ddm .d-ws span.f1{background:#FFD0E5}.ddm .d-ws span.f2{background:#DCD4FF}.ddm .d-ws span.f3{background:#E3F8A6}.ddm .d-ws span.f4{background:#C9E6FF}
+.ddm .d-ws span.sel{background:var(--d-lav)}
+.ddm .d-ws.big{gap:3px}.ddm .d-ws.big span{font-size:clamp(11px,3.5vw,18px);border-radius:7px}.ddm .d-ws span.f0{background:#FFD9A8}.ddm .d-ws span.f1{background:#FFD0E5}.ddm .d-ws span.f2{background:#DCD4FF}.ddm .d-ws span.f3{background:#E3F8A6}.ddm .d-ws span.f4{background:#C9E6FF}
 .ddm .d-bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.ddm .d-bank span{font-weight:700;font-size:13px;border-radius:999px;padding:7px 12px;background:var(--d-paper);color:var(--d-ink2)}
 .ddm .d-bank span.got{background:var(--d-lime);color:var(--d-ink);text-decoration:line-through}
 .ddm .d-wsh{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 2px 12px}.ddm .d-wsh h1{font-size:28px;font-weight:800}
@@ -4850,10 +4858,10 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
       <div class="d-stories">${DDM.order.filter((k) => st[k].es).map((k) => storyCard(st[k])).join("")}</div>
       <div class="d-sh"><h2>Play</h2><span>Sopas de letras</span></div>
       <div class="d-g2">
-        <a class="d-pc" href="#/holidays/sopa/en"><div class="th" style="background:#2A1F4E">${wsThumb(false)}</div><div class="bd"><div class="d-tags">${tag("English", "t-en")}</div><h3>Christmas WordSearch</h3></div></a>
-        <a class="d-pc" href="#/holidays/sopa/es"><div class="th" style="background:#FF8FC0">${wsThumb(true)}</div><div class="bd"><div class="d-tags">${tag("Español", "t-es")}</div><h3>Sopa de letras de Navidad</h3></div></a>
+        <a class="d-pc" href="#/holidays/sopa/auto-en"><div class="th" style="background:#2A1F4E">${wsThumb(false)}</div><div class="bd"><div class="d-tags">${tag("English", "t-en")}</div><h3>Christmas WordSearch</h3></div></a>
+        <a class="d-pc" href="#/holidays/sopa/auto-es"><div class="th" style="background:#FF8FC0">${wsThumb(true)}</div><div class="bd"><div class="d-tags">${tag("Español", "t-es")}</div><h3>Sopa de letras de Navidad</h3></div></a>
       </div>
-      <div class="d-links"><a href="#/wordsearch/ddm-en">Printable WordSearch · English</a><a href="#/wordsearch/ddm-es">Sopa de letras para imprimir</a></div>
+      <div class="d-links">${["k", "c", "t"].map((g) => `<a href="#/wordsearch/ddm-${g}-en">Print · ${g === "k" ? "Kids" : g === "c" ? "Children" : "Teens"} (EN)</a><a href="#/wordsearch/ddm-${g}-es">Imprimir · ${g === "k" ? "Kids" : g === "c" ? "Children" : "Teens"} (ES)</a>`).join("")}</div>
     </div>`
     };
   }
@@ -4932,13 +4940,14 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
 
   /* ---------- Sopa de letras interactiva ---------- */
   function viewSopa(lang) {
+    const via = /^auto-(en|es)$/.test(lang) ? lang : null; if (via) lang = autoStory(via);
     const ws = WS.find((x) => x.id === "ddm-" + lang), res = ws && buildWS(ws);
     if (!res) return viewNotFound("We couldn’t find that word search.", "#/holidays", "This season");
-    const es = lang === "es", N = ws.size;
+    const es = /es$/.test(lang), N = ws.size, stg = lang.length > 2 ? lang.slice(0, 2) : "", key = via || lang;
     return {
       title: es ? "Sopa de letras de Navidad" : "Christmas WordSearch",
-      html: `<div class="ddm" lang="${es ? "es" : "en"}">      <div class="d-wsh"><h1>${es ? "Navidad" : "Christmas"}</h1><div class="d-lang"><a href="#/holidays/sopa/en" class="${es ? "" : "on"}">EN</a><a href="#/holidays/sopa/es" class="${es ? "on" : ""}">ES</a></div></div>
-      <div class="d-wsbox"><div class="d-ws" style="grid-template-columns:repeat(${N},1fr)">${res.g.flat().map((ch, i) => `<span data-i="${i}">${ch}</span>`).join("")}</div>
+      html: `<div class="ddm" lang="${es ? "es" : "en"}">      <div class="d-wsh"><h1>${es ? "Navidad" : "Christmas"}${stg ? ` <small style="font-size:15px;font-weight:700;color:var(--d-ink3)">· ${esc(ws.label)}</small>` : ""}</h1><div class="d-lang"><a href="#/holidays/sopa/${via ? "auto-" : stg}en" class="${es ? "" : "on"}">EN</a><a href="#/holidays/sopa/${via ? "auto-" : stg}es" class="${es ? "on" : ""}">ES</a></div></div>
+      <div class="d-wsbox"><div class="d-ws${N > 11 ? " big" : ""}" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${res.g.flat().map((ch, i) => `<span data-i="${i}">${ch}</span>`).join("")}</div>
       <div class="d-bank">${res.placed.map((p) => p.w).sort().map((w) => `<span data-w="${esc(w)}">${esc(w)}</span>`).join("")}</div>
       <div class="d-done" aria-live="polite">${es ? "¡Encontraste todas las palabras!" : "You found all the words!"}</div></div>
       <p class="d-note">${es ? "Desliza el dedo sobre las letras para encontrar cada palabra. Al encontrarla, se pinta de color y la escuchas." : "Slide your finger over the letters to find each word. When you find it, it lights up and you hear it."}</p>
@@ -4958,7 +4967,7 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
             found.add(hit.w); const c = "f" + (col++ % 5); hit.cells.forEach((i) => cells[i].classList.add(c));
             const b = root.querySelector(`.d-bank [data-w="${hit.w}"]`); if (b) b.classList.add("got");
             if (es) { const a = ddmPlay(ddmWord(hit.w)); a.onerror = () => { if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(hit.w); u.lang = "es-MX"; u.rate = .85; u.movaGender = "f"; speechSynthesis.cancel(); speechSynthesis.speak(u); } }; a.play().catch(() => {}); } else if (window.speechSynthesis) { const u = new SpeechSynthesisUtterance(hit.w); u.lang = "en-US"; u.rate = .85; speechSynthesis.cancel(); speechSynthesis.speak(u); }
-            if (found.size === res.placed.length) { root.querySelector(".d-done").classList.add("on"); try { if (window.MovaAuth && window.MovaAuth.save) window.MovaAuth.save("season", "h:sopa/" + lang, res.placed.length, res.placed.length, { kind: "wordsearch" }); } catch (e) {} }
+            if (found.size === res.placed.length) { root.querySelector(".d-done").classList.add("on"); try { if (window.MovaAuth && window.MovaAuth.save) window.MovaAuth.save("season", "h:sopa/" + key, res.placed.length, res.placed.length, { kind: "wordsearch", ws: lang }); } catch (e) {} }
           }
           start = null; path = []; paint();
         };
