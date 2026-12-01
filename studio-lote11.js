@@ -4859,7 +4859,11 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
   }
 
   /* ---------- Historia narrada ---------- */
+  /* "auto-en" / "auto-es": cada alumno abre la historia de su etapa (Kids, Children o Teens) */
+  const autoStory = (id) => { let u = window.MovaAuth && window.MovaAuth.user && window.MovaAuth.user(); if (!u) { try { u = JSON.parse(localStorage.getItem("mova_student") || "null"); } catch (e) {} } const st = String((u && u.stage) || "");
+    const g = /teen/i.test(st) ? "t" : /kid/i.test(st) ? "k" : "c"; return g + "-" + id.slice(5); };
   function viewStory(id) {
+    const via = /^auto-(en|es)$/.test(id) ? id : null; if (via) id = autoStory(via);
     const s = DDM.stories[id];
     if (!s) return viewNotFound("We couldn’t find that story.", "#/holidays", "This season");
     const mark = (p) => { s.keys.forEach((k) => { p = p.replace(new RegExp("(^|[^\\wáéíóúñ])(" + k + ")(?![\\wáéíóúñ])", "i"), (m, a, w) => `${a}<span class="d-kw" data-say="${esc(w)}">${w}</span>`); }); return p; };
@@ -4919,7 +4923,7 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
           const ok = b.hasAttribute("data-ok"); b.classList.add(ok ? "ok" : "no"); if (!ok) q.querySelector("[data-ok]").classList.add("ok"); if (ok) got++;
           const fb = q.querySelector(".fb"); fb.textContent = ok ? (s.es ? "¡Muy bien!" : "Great job!") : (s.es ? "La respuesta correcta está en verde." : "The right answer is in green."); fb.style.color = ok ? "#3E6A0E" : "#B0246A";
           if (done === qs.length) { score.hidden = false; score.style.display = "flex"; score.querySelector(".big").textContent = got + "/" + qs.length; again.hidden = false;
-            try { if (window.MovaAuth && window.MovaAuth.save) window.MovaAuth.save("season", "h:story/" + s.id, got, qs.length, { kind: "quiz", title: s.title }); } catch (e) {} }
+            try { if (window.MovaAuth && window.MovaAuth.save) window.MovaAuth.save("season", "h:story/" + (via || s.id), got, qs.length, { kind: "quiz", title: s.title, story: s.id }); } catch (e) {} }
         })));
         again.addEventListener("click", () => { got = 0; done = 0; qs.forEach((q) => { delete q.dataset.d; q.querySelectorAll("button").forEach((b) => b.classList.remove("ok", "no")); q.querySelector(".fb").textContent = ""; }); score.hidden = true; score.style.display = ""; again.hidden = true; qs[0].scrollIntoView({ behavior: "smooth", block: "center" }); });
       }
