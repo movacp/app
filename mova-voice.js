@@ -113,6 +113,7 @@
   function langOf(u){ return String(u.lang || 'en-US').slice(0,2).toLowerCase(); }
   function usable(u){
     if(u.movaKeep) return false;
+    if(fails >= 3) return false; /* el servicio de voces falló varias veces: voz del dispositivo por esta sesión */
     if(!/\S/.test(u.text || '')) return false;
     return !!CFG.voices[langOf(u)];
   }
@@ -228,8 +229,10 @@
         item.url.catch(function(){});
         playing = null; queue.unshift(item); next(); return;
       }
-      /* Sin internet: única excepción, para que el ejercicio no se quede mudo */
-      if(navigator.onLine === false && item.last !== false){
+      /* Si la voz MOVA no está disponible (sin internet o sin servicio de voces), usa la voz del
+         dispositivo para que nunca se quede mudo. Se lee una sola vez el texto completo. */
+      if(!item.dev){
+        queue = queue.filter(function(x){ return x.u !== u; });
         u.addEventListener('end', done); u.addEventListener('error', done);
         item.device = true; deviceSpeak(u); return;
       }
