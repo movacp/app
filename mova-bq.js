@@ -108,10 +108,10 @@
   function sheet2(b,a,z,kind,withKey){css2();
     var P=pool(b,a,z),L=label(b,a,z),R=Math.random,key=[],n=0,h="",num=function(){return '<i>'+(++n)+'</i>';};
     var titles=range(b,a,z).map(function(u){var x=unit(b,u);return x?x.t:"";}).filter(Boolean).join(" · ");
-    var tag=esc(L.book.toUpperCase())+' · '+esc(L.units.toUpperCase())+'<br>'+(kind==="gram"?"GRAMMAR":"VOCABULARY")+' WORKSHEET';
+    var tag=esc(L.book.toUpperCase())+' · '+esc(L.units.toUpperCase())+'<br>'+(kind==="gram"?"GRAMMAR":kind==="read"?"READING":"VOCABULARY")+' WORKSHEET';
     h+='<div class="wsx'+(/^(dream-makers|poptropica|now-i-know-[34])/.test(b)?" big":"")+'"><div class="hd"><img src="mova-logo-print.png" alt="MOVA"><div class="tg">'+tag+'</div></div><h1>'+esc(titles)+'</h1><div class="nm">Name:<span></span>Date:<span style="width:140px"></span></div>';
     if(kind==="gram"){
-      var sg={},G=mix(P.g.map(function(it){return it.x;}).filter(function(g){if(sg[g[0]])return false;sg[g[0]]=1;return true;}),R);
+      var sg={},G=mix(P.g.map(function(it){return it.x;}).filter(function(g){if(sg[g[0]]||g[0].indexOf("___")<0)return false;sg[g[0]]=1;return true;}),R);
       h+=P.rm.map(function(r){return '<div class="rule"><span class="t">REMEMBER'+(P.rm.length>1?" · UNIT "+r.u:"")+'</span>'+r.x+'</div>';}).join("");
       var e1=G.slice(0,4),e2=G.slice(4,9),e3=G.slice(9,12);
       if(e1.length){h+='<h3>'+num()+'Circle the correct option.</h3><ol>'+e1.map(function(g){var os=mix([g[1],g[2][0]],R);key.push([n,g[1]]);return '<li>'+esc(g[0]).replace("___",'<span class="op">'+os.map(function(o){return "<b>"+esc(o)+"</b>";}).join("")+'</span>')+'</li>';}).join("")+'</ol>';}
@@ -120,6 +120,16 @@
       var W=P.w.map(function(it){return it.x;}),O=P.o.map(function(it){return it.x;});
       if(W.length){var W2=mix(W,R).slice(0,3);h+='<h3>'+num()+'Put the words in order.</h3><ol>'+W2.map(function(s){var w=s.replace(/[.?!]$/,"").split(" "),sh=mix(w,R);if(sh.join(" ")===w.join(" "))sh.reverse();key.push([n,s]);return '<li>'+esc(sh.join("  /  "))+'<span class="lf"></span></li>';}).join("")+'</ol>';}
       h+='<h3>'+num()+esc(O.length?mix(O,R)[0]:"Write about you. Use the grammar of this unit.")+'</h3><span class="lf"></span><span class="lf"></span>';
+    } else if(kind==="read"){
+      var RS=P.r.map(function(it){return it.x;});
+      if(!RS.length){h+='<p>Esta unidad aún no tiene lectura.</p>';}
+      else{var RD=RS[Math.floor(R()*RS.length)],txt=RD.x.join(" ");
+        h+='<div class="rule" style="font-size:13.5px;line-height:1.65"><span class="t" style="font-size:13px;letter-spacing:.05em">'+esc(RD.t)+'</span>'+RD.x.map(function(p){return '<p style="margin:5px 0">'+esc(p)+'</p>';}).join("")+'</div>';
+        h+='<h3>'+num()+'Read and circle the correct answer.</h3><ol>'+RD.q.map(function(q){var os=mix([q[1]].concat(q[2]),R),lt="abcd";key.push([n,q[1]]);return '<li>'+esc(q[0])+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;margin-top:2px">'+os.map(function(o,i){return '<span>'+lt[i]+') '+esc(o)+'</span>';}).join("")+'</div></li>';}).join("")+'</ol>';
+        var low=txt.toLowerCase(),inT=P.v.map(function(it){return it.x;}).filter(function(v){return low.indexOf(String(v[1]).toLowerCase())>=0;}).slice(0,5);
+        if(inT.length>=2){h+='<h3>'+num()+'Find these words in the text. Match them with their meaning.</h3><div class="mt">'+mix(inT,R).map(function(v,i,arr){return '';}).join("")+'</div>';
+          var dd=mix(inT.slice(),R),lt2="abcde";h=h.replace(/<div class="mt"><\/div>$/,'<div class="mt">'+inT.map(function(v,i){key.push([n,(i+1)+" → "+lt2[dd.indexOf(v)]]);return '<div>'+(i+1)+'. <b>'+esc(v[1])+'</b> <span class="ln" style="min-width:34px"></span></div><div>'+lt2[i]+') '+esc(dd[i][0])+'</div>';}).join("")+'</div>');}
+        h+='<h3>'+num()+'What do you think? Write your opinion about the text.</h3><span class="lf"></span><span class="lf"></span><span class="lf"></span>';}
     } else {
       var V=mix(P.v.map(function(it){return it.x;}),R),m=V.slice(0,6),wr=V.slice(6,12);
       if(m.length){var defs=mix(m.slice(),R),lt="abcdef";h+='<h3>'+num()+'Match the words with their meaning.</h3><div class="mt">'+m.map(function(v,i){key.push([n,(i+1)+" → "+lt[defs.indexOf(v)]]);return '<div>'+(i+1)+'. <b>'+esc(v[1])+'</b> <span class="ln" style="min-width:34px"></span></div><div>'+lt[i]+') '+esc(defs[i][0])+'</div>';}).join("")+'</div>';}
@@ -146,16 +156,17 @@
        '<label class="f">Versión</label>'+
        '<button class="bq-op'+(st.mode==="gram"?" on":"")+'" data-m="gram"><i style="background:#ECE8FF">G</i><span><b>Grammar worksheet</b><small>Blanco y negro: Remember, encerrar, completar, corregir el error, ordenar y escribir.</small></span></button>'+
        '<button class="bq-op'+(st.mode==="voc"?" on":"")+'" data-m="voc"><i style="background:#FFE6EF">V</i><span><b>Vocabulary worksheet</b><small>Blanco y negro: unir, escribir la palabra, ordenar letras y sopa de letras.</small></span></button>'+
+       '<button class="bq-op'+(st.mode==="read"?" on":"")+'" data-m="read"><i style="background:#FFF1C9">R</i><span><b>Reading worksheet</b><small>Blanco y negro: lectura de la unidad, preguntas, vocabulario del texto y opinión.</small></span></button>'+
        '<button class="bq-op'+(st.mode==="class"?" on":"")+'" data-m="class"><i style="background:#E4F7C4">✎</i><span><b>Class practice</b><small>Con recuadro Remember, ejemplo y caja de palabras, para trabajar en clase.</small></span></button>'+
        '<button class="bq-op'+(st.mode==="quiz"?" on":"")+'" data-m="quiz"><i style="background:#15192B;color:#D3F36B">Q</i><span><b>Quiz version</b><small>Sin pistas, con recuadro de calificación y puntos por sección.</small><span class="bq-ab"><span data-v="A" class="'+(st.ver==="A"?"on":"")+'">Versión A</span><span data-v="B" class="'+(st.ver==="B"?"on":"")+'">Versión B</span></span></span></button>'+
-       (st.mode==="gram"||st.mode==="voc"?'':'<label class="f">Incluir</label>')+[["g","Grammar",av.g],["v","Vocabulary",av.v],["r","Reading",av.r],["w","Writing",av.w],["p","Phonics",av.p]].filter(function(){return st.mode!=="gram"&&st.mode!=="voc";}).map(function(s){return '<label class="bq-tg"><span>'+s[1]+'<small>'+(s[2]?s[2]+" disponibles":"sin preguntas")+'</small></span><input type="checkbox" data-s="'+s[0]+'"'+(st.sec[s[0]]?" checked":"")+(s[2]?"":" disabled")+'></label>';}).join("")+
+       (st.mode==="gram"||st.mode==="voc"||st.mode==="read"?'':'<label class="f">Incluir</label>')+[["g","Grammar",av.g],["v","Vocabulary",av.v],["r","Reading",av.r],["w","Writing",av.w],["p","Phonics",av.p]].filter(function(){return st.mode!=="gram"&&st.mode!=="voc"&&st.mode!=="read";}).map(function(s){return '<label class="bq-tg"><span>'+s[1]+'<small>'+(s[2]?s[2]+" disponibles":"sin preguntas")+'</small></span><input type="checkbox" data-s="'+s[0]+'"'+(st.sec[s[0]]?" checked":"")+(s[2]?"":" disabled")+'></label>';}).join("")+
        '<label class="bq-tg"><span>Hoja de respuestas</span><input type="checkbox" id="bqK"'+(st.key?" checked":"")+'></label>'+
        '<button class="cta" id="bqP"'+(av.units.length?"":" disabled style=\"opacity:.45\"")+'>Imprimir</button><p class="sub" style="font-size:12px;margin-top:10px">En el celular elija “Guardar como PDF” o su impresora. La versión B trae las mismas preguntas en otro orden.</p></div>';
       host.querySelector("#bqA").onchange=function(){a=+this.value;if(z<a)z=a;draw();};host.querySelector("#bqZ").onchange=function(){z=+this.value;if(a>z)a=z;draw();};
       host.querySelectorAll(".bq-op").forEach(function(x){x.onclick=function(e){var v=e.target.closest("[data-v]");if(v)st.ver=v.dataset.v;st.mode=x.dataset.m;draw();};});
       host.querySelectorAll("[data-s]").forEach(function(x){x.onchange=function(){st.sec[x.dataset.s]=x.checked?1:0;};});
       host.querySelector("#bqK").onchange=function(){st.key=this.checked;};
-      host.querySelector("#bqP").onclick=function(){var el=document.getElementById("sheet");if(!el){el=document.createElement("div");el.id="sheet";document.body.appendChild(el);}el.innerHTML=(st.mode==="gram"||st.mode==="voc")?sheet2(b,a,z,st.mode,st.key):sheet(b,a,z,st);setTimeout(function(){window.print();},150);};}
+      host.querySelector("#bqP").onclick=function(){var el=document.getElementById("sheet");if(!el){el=document.createElement("div");el.id="sheet";document.body.appendChild(el);}el.innerHTML=(st.mode==="gram"||st.mode==="voc"||st.mode==="read")?sheet2(b,a,z,st.mode,st.key):sheet(b,a,z,st);setTimeout(function(){window.print();},150);};}
     draw();}
 
   window.MovaBQ={SEC:SEC,DEF:DEF,pool:pool,avail:avail,quiz:quiz,label:label,sheet:sheet,sheet2:sheet2,ws:ws,range:range,has:function(b,n){return !!bank(b)[n];}};
