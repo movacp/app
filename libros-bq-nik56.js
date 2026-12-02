@@ -19,7 +19,7 @@ add("now-i-know-5", 1, {
  vd: [
   ["A new thing that someone creates for the first time.", "invention"],
   ["A person who creates new things.", "inventor"],
-  ["A glass object that gives electric light.", "light bulb"],
+  ["A glass object in a lamp that shines when you turn it on.", "light bulb"],
   ["A machine that prints books and newspapers.", "printing press"],
   ["A small device you carry to call and send messages.", "smartphone"],
   ["The global network of computers.", "the internet"],
@@ -153,9 +153,9 @@ add("now-i-know-5", 7, {
   ["A face or symbol you add to a message.", "emoji"],
   ["To answer a message.", "reply"],
   ["A talk between two or more people.", "conversation"],
-  ["To talk to someone with video on a screen.", "video call"],
+  ["To talk to someone and see their face on a screen.", "video call"],
   ["Moving your hands to communicate.", "gesture"],
-  ["Language with hand signs for deaf people.", "sign language"],
+  ["A way of talking with your hands for people who can't hear.", "sign language"],
   ["To stop someone while they are talking.", "interrupt"]
  ],
  r: { t: "Talking Without Words", x: [
@@ -592,7 +592,7 @@ add("now-i-know-6", 6, {
  ],
  vd: [
   ["A famous place that tourists visit.", "landmark"],
-  ["A person who shows tourists around.", "tour guide"],
+  ["A person who takes visitors around a city and explains things.", "tour guide"],
   ["Something you buy to remember a trip.", "souvenir"],
   ["Tired and confused after a long flight.", "jet-lagged"],
   ["Happy and excited, waiting for something.", "thrilled"],
@@ -724,7 +724,7 @@ add("now-i-know-6", 9, {
  ],
  vd: [
   ["Energy from the sun.", "solar power"],
-  ["A tall machine with blades that makes energy from wind.", "wind turbine"],
+  ["A tall machine with three long blades that makes clean energy.", "wind turbine"],
   ["Energy from water moving through a dam.", "hydroelectric power"],
   ["Energy that never runs out.", "renewable energy"],
   ["Coal, oil and gas.", "fossil fuels"],

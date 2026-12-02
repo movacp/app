@@ -237,7 +237,7 @@ add("now-i-know-3", 8, {
   ["We go to the planetarium three ___ a year.", "times", ["time", "twice", "once"], "three times."]
  ],
  vd: [
-  ["A big station in space where astronauts live.", "space station"],
+  ["A big laboratory that goes around the Earth, where astronauts live.", "space station"],
   ["A vehicle that goes into space.", "rocket"],
   ["To move gently in the air or in water, without falling.", "float"],
   ["To travel around a planet or star.", "orbit"],
@@ -369,7 +369,7 @@ add("now-i-know-3", 11, {
   ["We saw a ___ penguin.", "beautiful little", ["little beautiful", "beautifully little", "little and beautiful a"], "opinion before size."]
  ],
  vd: [
-  ["The most southern point on Earth.", "South Pole"],
+  ["The point at the very bottom of the Earth.", "South Pole"],
   ["A black and white bird that can't fly but swims.", "penguin"],
   ["A long trip to explore a place.", "expedition"],
   ["One of the seven big pieces of land on Earth.", "continent"],

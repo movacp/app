@@ -217,7 +217,7 @@ put("focus-2", {
    ["A funny series about the same characters.", "sitcom"],
    ["A person who paints pictures.", "painter"],
    ["A person who makes statues.", "sculptor"],
-   ["The main person in a story.", "main character"],
+   ["The most important person in a story.", "main character"],
    ["To stop doing something (phrasal verb).", "give up"],
    ["To discover information (phrasal verb).", "find out"],
    ["A place where you can see art.", "gallery"],
@@ -463,7 +463,7 @@ put("now-i-know-5", {
    ["The story of a real person's life.", "biography"],
    ["A website where someone writes regular posts.", "blog"],
    ["A person who reads your blog regularly.", "follower"],
-   ["The main person in a story.", "main character"],
+   ["The most important person in a story.", "main character"],
    ["One part of a book.", "chapter"]
   ],
   r: { t: "Lucía's Book Blog", x: [

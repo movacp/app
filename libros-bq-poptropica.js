@@ -112,8 +112,8 @@ add("poptropica-3", 4, {
   ["You wash your body in it.", "shower"],
   ["You use it to clean your teeth.", "toothbrush"],
   ["You put your clothes in it.", "closet"],
-  ["You put trash in it.", "trash can"],
-  ["You use it to comb your hair.", "comb"]
+  ["A container for things you throw away.", "trash can"],
+  ["You use it to make your hair neat.", "comb"]
  ],
  r: { t: "My Bedroom", x: [
    "This is my bedroom. There's a big bed next to the window. There are two blankets on my bed.",
@@ -150,7 +150,7 @@ add("poptropica-3", 5, {
   ["My T-shirt isn't plain. It's very ___.", "colorful", ["plain", "small", "old"], "colorful = many colors."]
  ],
  vd: [
-  ["A hat with a front part. You wear it to play baseball.", "baseball cap"],
+  ["A sports hat with a front part to protect your eyes from the sun.", "baseball cap"],
   ["Shoes for the beach, with no back.", "flip-flops"],
   ["Shoes for sports.", "sneakers"],
   ["You wear it around your neck when it's cold.", "scarf"],
@@ -201,7 +201,7 @@ add("poptropica-3", 6, {
   ["A place to exercise inside.", "gym"],
   ["A Korean sport with kicks.", "taekwondo"],
   ["To take a ball with your hands.", "catch"],
-  ["A place to play tennis.", "tennis court"]
+  ["An area with a net where you play with rackets.", "tennis court"]
  ],
  r: { t: "Sports Day", x: [
    "Yesterday was Sports Day at school. I was at the running track in the morning. I can run very fast, so I was happy!",
@@ -375,7 +375,7 @@ add("poptropica-4", 3, {
   ["The bright light in the sky in a storm.", "lightning"],
   ["The loud noise in a storm.", "thunder"],
   ["The season after winter, with flowers.", "spring"],
-  ["The season with falling leaves.", "fall"],
+  ["The season after summer.", "fall"],
   ["You sleep in a tent outside.", "go camping"],
   ["You go down the snow on a board.", "go snowboarding"],
   ["You walk in the mountains.", "go hiking"],
@@ -416,14 +416,14 @@ add("poptropica-4", 4, {
   ["He ___ gymnastics on Tuesday.", "does", ["do", "makes", "plays"], "do gymnastics → he does."]
  ],
  vd: [
-  ["You learn to make food.", "learn to cook"],
-  ["You practice an instrument with strings.", "practice the violin"],
+  ["You learn to make meals in the kitchen.", "learn to cook"],
+  ["You practice a small string instrument with a bow.", "practice the violin"],
   ["A dance with special shoes, on your toes.", "ballet"],
   ["A sport where you jump, roll and balance.", "gymnastics"],
   ["A Japanese sport with kicks.", "karate"],
   ["12 o'clock in the day.", "noon"],
   ["The time after the afternoon, before night.", "evening"],
-  ["You learn to make pictures.", "learn to draw"]
+  ["You learn to use pencils to make pictures of things.", "learn to draw"]
  ],
  r: { t: "Leo's Busy Week", x: [
    "Leo has a very busy week. On Monday, he has karate at quarter after four. On Tuesday, he studies math with his tutor.",
@@ -466,7 +466,7 @@ add("poptropica-4", 5, {
   ["A person who takes photos.", "photographer"],
   ["A person who writes the news.", "journalist"],
   ["A person who makes things with wood.", "carpenter"],
-  ["A person who writes programs for computers.", "computer programmer"],
+  ["A person who writes code to make apps and software.", "computer programmer"],
   ["A person who designs clothes.", "fashion designer"]
  ],
  r: { t: "Dream Jobs", x: [
@@ -598,7 +598,7 @@ add("poptropica-4", 8, {
   ["You use it to move a kayak.", "paddle"],
   ["You go down a river in a big boat with friends.", "rafting"],
   ["You jump from a bridge with a long rope.", "bungee jumping"],
-  ["You climb big rocks.", "rock climbing"],
+  ["A sport where you go up a mountain wall with ropes.", "rock climbing"],
   ["You swim deep under the sea with air tanks.", "scuba diving"]
  ],
  r: { t: "Vacation at the Beach", x: [
@@ -773,7 +773,7 @@ add("poptropica-6", 5, {
   ["A place to see fish and sea animals.", "aquarium"],
   ["A place with rides like roller coasters.", "amusement park"],
   ["A big house where a king or queen lives.", "palace"],
-  ["A place with pools and water slides.", "water park"],
+  ["A fun place with pools and slides where you get wet.", "water park"],
   ["A show with clowns and acrobats.", "circus"],
   ["A big park with many plants and flowers.", "botanical gardens"],
   ["A big wheel that goes up high slowly.", "Ferris wheel"],

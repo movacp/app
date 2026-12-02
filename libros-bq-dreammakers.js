@@ -285,7 +285,7 @@ add("dream-makers-2", 8, {
   ["A sweet food with candles on top.", "cake"],
   ["You light it and put it on the cake.", "candle"],
   ["A present.", "gift"],
-  ["A card that says 'Happy Birthday'.", "birthday card"],
+  ["A special paper with a message you give on someone's special day.", "birthday card"],
   ["A snack you eat at the movies.", "popcorn"],
   ["Fried potatoes.", "French fries"],
   ["A sweet drink with bubbles.", "soda"]
@@ -333,7 +333,7 @@ add("dream-makers-3", 4, {
   ["You eat it with milk in a bowl.", "cereal"],
   ["A brown milk drink. Kids love it!", "chocolate milk"],
   ["A hot drink. Many adults drink it in the morning.", "coffee"],
-  ["A drink made from oranges.", "orange juice"],
+  ["A cold breakfast drink made from a round citrus fruit.", "orange juice"],
   ["A hot drink made with leaves.", "tea"]
  ],
  r: { t: "Breakfast at My House", x: [
@@ -378,7 +378,7 @@ add("dream-makers-3", 5, {
   ["The child of your aunt or uncle.", "cousin"],
   ["A very young child.", "baby"],
   ["Another word for dad.", "father"],
-  ["A drawing that shows your family.", "family tree"]
+  ["A drawing that shows parents, grandparents and children in a chart.", "family tree"]
  ],
  r: { t: "My Big Family", x: [
    "I have a big family! This is my mother and this is my father. I have two sisters and one brother.",
@@ -554,7 +554,7 @@ add("dream-makers-4", 1, {
   ["You read and borrow books here.", "library"],
   ["You paint and draw here.", "art room"],
   ["Teachers rest here.", "teachers' lounge"],
-  ["You put trash in it.", "wastebasket"],
+  ["A container for things you throw away.", "wastebasket"],
   ["A board on the wall with papers and pictures.", "bulletin board"],
   ["Nice and kind to others.", "friendly"]
  ],
@@ -771,7 +771,7 @@ add("dream-makers-4", 8, {
  vd: [
   ["A toy that flies in the wind on a string.", "kite"],
   ["You go up a tree.", "climb a tree"],
-  ["You jump over a rope again and again.", "jump rope"],
+  ["A playground game with a long cord that turns over your head.", "jump rope"],
   ["A sport with a big ball and a net, using your hands.", "volleyball"],
   ["A musical instrument with six strings.", "guitar"],
   ["A small vehicle you ride standing up.", "scooter"],

@@ -263,7 +263,7 @@ put("poptropica-6", {
   ],
   vd: [
    ["You sleep inside it when you go camping.", "tent"],
-   ["A warm bag for sleeping outside.", "sleeping bag"],
+   ["A warm, soft bag you get into at night when camping.", "sleeping bag"],
    ["It shows you north, south, east and west.", "compass"],
    ["A small light you hold in your hand.", "flashlight"],
    ["A box with bandages and medicine.", "first-aid kit"],
@@ -316,7 +316,7 @@ put("dream-makers-2", {
    ["You say it when you meet someone.", "hello"],
    ["You say it when you leave.", "goodbye"],
    ["A child who is a boy.", "boy"],
-   ["A child who is a girl.", "girl"],
+   ["A young female child.", "girl"],
    ["A person you like and play with.", "friend"],
    ["A person who learns at school.", "student"],
    ["The opposite of old.", "new"],
