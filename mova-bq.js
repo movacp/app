@@ -94,6 +94,7 @@
    '.wsx .op{display:inline-flex;gap:6px;vertical-align:middle}.wsx .op b{font-weight:500;border:1.3px solid #000;border-radius:999px;padding:0 9px;font-size:12px}.wsx .box{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px}.wsx .box b{border:1.5px solid #000;border-radius:8px;padding:1px 10px;font-size:12.5px;font-weight:600}'+
    '.wsx .mt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:4px 24px;font-size:13px}.wsx .mt div{line-height:1.6}.wsx .us{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}.wsx .us b{letter-spacing:.3em;font-weight:600}'+
    '.wsx .gr{display:grid;gap:2px;border:2px solid #000;border-radius:12px;padding:8px;width:36%;margin:0 auto 6px}.wsx .gr span{aspect-ratio:1;display:grid;place-items:center;font-weight:600;font-size:12px}.wsx .gr span.k{background:#ddd;border-radius:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}'+
+   '.wsx.big{font-size:15.5px}.wsx.big .ln{min-width:130px;height:19px}.wsx.big .op b{font-size:14px}.wsx.big .lf{height:32px}.wsx.big .mt{font-size:15px}.wsx.big .box b{font-size:14px}'+
    '.wsx .bank{display:grid;grid-template-columns:repeat(4,1fr);gap:3px 10px;font-size:12px}.wsx .ft{margin-top:8px;font-size:9.5px;letter-spacing:.2em;display:flex;justify-content:space-between;border-top:1px solid #000;padding-top:6px}.wsx .key{page-break-before:always}';
   var css2On=0;function css2(){if(css2On)return;css2On=1;var s=document.createElement("style");s.textContent=CSS2;document.head.appendChild(s);
     if(!document.querySelector('link[href*="Cormorant"]')){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Poppins:wght@400;500;600;700&display=swap";document.head.appendChild(l);}}
@@ -108,7 +109,7 @@
     var P=pool(b,a,z),L=label(b,a,z),R=Math.random,key=[],n=0,h="",num=function(){return '<i>'+(++n)+'</i>';};
     var titles=range(b,a,z).map(function(u){var x=unit(b,u);return x?x.t:"";}).filter(Boolean).join(" · ");
     var tag=esc(L.book.toUpperCase())+' · '+esc(L.units.toUpperCase())+'<br>'+(kind==="gram"?"GRAMMAR":"VOCABULARY")+' WORKSHEET';
-    h+='<div class="wsx"><div class="hd"><img src="mova-logo-print.png" alt="MOVA"><div class="tg">'+tag+'</div></div><h1>'+esc(titles)+'</h1><div class="nm">Name:<span></span>Date:<span style="width:140px"></span></div>';
+    h+='<div class="wsx'+(/^(dream-makers|poptropica|now-i-know-[34])/.test(b)?" big":"")+'"><div class="hd"><img src="mova-logo-print.png" alt="MOVA"><div class="tg">'+tag+'</div></div><h1>'+esc(titles)+'</h1><div class="nm">Name:<span></span>Date:<span style="width:140px"></span></div>';
     if(kind==="gram"){
       var sg={},G=mix(P.g.map(function(it){return it.x;}).filter(function(g){if(sg[g[0]])return false;sg[g[0]]=1;return true;}),R);
       h+=P.rm.map(function(r){return '<div class="rule"><span class="t">REMEMBER'+(P.rm.length>1?" · UNIT "+r.u:"")+'</span>'+r.x+'</div>';}).join("");
@@ -129,7 +130,7 @@
       var ww=mix(single,R).slice(0,8).map(function(w){return w.toUpperCase();});
       if(ww.length>=4){var S2=wsearch(ww,R);h+='<h3>'+num()+'Find the words in the word search.</h3><div class="gr" style="grid-template-columns:repeat('+S2.N+',1fr)">'+S2.g.map(function(c){return "<span>"+c+"</span>";}).join("")+'</div><div class="bank">'+S2.placed.map(function(p){return "<span>☐ "+esc(p.w.toLowerCase())+"</span>";}).join("")+'</div>';
         key.push([n,S2.placed.map(function(p){return p.w.toLowerCase();}).join(", ")]);}
-      h+='<h3>'+num()+'Write three sentences with words from this unit.</h3><span class="lf"></span><span class="lf"></span>';
+      if(ww.length<4)h+='<h3>'+num()+'Write three sentences with words from this unit.</h3><span class="lf"></span><span class="lf"></span>';
     }
     if(withKey)h+='<div class="key"><div class="hd"><img src="mova-logo-print.png" alt="MOVA"><div class="tg">'+tag+'<br>ANSWER KEY</div></div><h1>Answer key</h1><ol style="list-style:none;padding:0">'+key.map(function(k){return '<li><b>'+k[0]+'.</b> '+esc(k[1])+'</li>';}).join("")+'</ol></div>';
     return h+'</div>';}
