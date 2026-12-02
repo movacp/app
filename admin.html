@@ -479,6 +479,7 @@ header.top .brand b{font-size:22px}header.top .brand small{font-size:12.5px;font
 <script src="libros-bq-nik56.js"></script>
 <script src="libros-bq-keystone.js"></script>
 <script src="libros-bq-nik4.js"></script>
+<script src="libros-mate.js"></script>
 <script src="mova-bq.js"></script>
 <script>
 const SB_URL = "https://fclafxrkibvcjktrgznt.supabase.co";
@@ -1574,7 +1575,7 @@ function bkDec(t){ try{ return /^BK\|/.test(t||"")?JSON.parse(decodeURIComponent
 function bkNrm(x){ return String(x||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/\s+/g," ").trim(); }
 function bkDefault(s){ const D=window.MOVA_BOOK_DEFAULTS||{}, n=bkNrm(s.full_name).split(" "); let best=null,bl=0; Object.keys(D).forEach(k=>{ const t=k.split(" "); if(t.length>bl&&t.every(w=>n.includes(w))){ best=D[k]; bl=t.length; } }); return best; }
 function bkU(b,n){ const B=(window.MOVA_BOOKS||{})[b]; return B&&B.units.find(u=>u.n===+n); }
-function bkUName(b,n){ const u=bkU(b,n); if(!u) return "Unit "+n; if(u.n===0||/goodbye/i.test(u.t)) return u.t.replace(/^Starter unit: Welcome!$/,"Starter"); return "Unit "+u.n; }
+function bkUName(b,n){ const u=bkU(b,n), BB=(window.MOVA_BOOKS||{})[b]; if(BB&&BB.un) return BB.un+" "+n; if(!u) return "Unit "+n; if(u.n===0||/goodbye/i.test(u.t)) return u.t.replace(/^Starter unit: Welcome!$/,"Starter"); return "Unit "+u.n; }
 function bkRange(r){ const f=+r.f, t=+r.t; if(f===t) return bkUName(r.b,f); const a=bkUName(r.b,f), c=bkUName(r.b,t); return /^Unit /.test(a)&&/^Unit /.test(c)?"Units "+f+" – "+t:a+" – "+c; }
 function bkUnitOfPage(b,pg){ const B=(window.MOVA_BOOKS||{})[b]; if(!B||!pg) return null; const us=B.units.filter(u=>u.p).sort((a,c)=>a.p-c.p); let r=null; us.forEach(u=>{ if(+pg>=u.p) r=u.n; }); return r; }
 function bkTopics(b,f,t){ const B=(window.MOVA_BOOKS||{})[b], g=[], v=[]; if(!B) return {g,v}; B.units.filter(u=>u.n>=+f&&u.n<=+t).forEach(u=>{ (u.g||[]).forEach(x=>{ if(!g.includes(x)) g.push(x); }); (u.v||[]).forEach(x=>{ if(!v.includes(x)) v.push(x); }); }); return {g,v}; }
@@ -1958,13 +1959,14 @@ function openMQBook(pre){
     $("#mbWarn").innerHTML=av.missing.length?`<p class="sub" style="background:#FFE6F2;border-radius:12px;padding:9px 12px;margin:10px 0 0">${av.units.length?`Las unidades ${av.missing.join(", ")} aún no tienen preguntas; el quiz usará solo ${av.units.length>1?"las unidades":"la unidad"} ${av.units.join(", ")}.`:"Estas unidades aún no tienen preguntas cargadas en la app."}</p>`:"";
     const short=x=>x.length>34?x.slice(0,32)+"…":x;
     $("#mbTp").innerHTML=tp.g.map(x=>`<span style="display:inline-block;background:#E6E2FF;border-radius:10px;padding:3px 9px;margin:2px 4px 2px 0;font-size:12px;font-weight:700">${esc(short(x))}</span>`).join("")+tp.v.map(x=>`<span style="display:inline-block;background:#E4F7C4;border-radius:10px;padding:3px 9px;margin:2px 4px 2px 0;font-size:12px;font-weight:700">${esc(short(x.split(":")[0]))}</span>`).join("");
-    $("#mbSec").innerHTML=(BQx?BQx.SEC:[]).map(([k,l,c])=>{ const mx=av[k]||0; if(cnt[k]==null||cnt[k]>mx) cnt[k]=Math.min(BQx.DEF[k],mx);
+    $("#mbSec").innerHTML=(BQx?(BQx.secOf?BQx.secOf(bk):BQx.SEC):[]).map(([k,l,c])=>{ const mx=av[k]||0; if(cnt[k]==null||cnt[k]>mx) cnt[k]=Math.min(BQx.DEF[k],mx);
       const opts=[...Array(mx+1).keys()].map(n=>`<option${n===cnt[k]?" selected":""}>${n}</option>`).join("");
       return `<div style="display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #ECE8F5;border-radius:13px;padding:7px 10px;margin-bottom:6px;font-weight:700;font-size:14px"><span style="width:28px;height:28px;border-radius:9px;background:${c};display:grid;place-items:center;font-size:13px">${l[0]}</span>${l}<span class="sub" style="margin:0 0 0 auto;font-size:12px">${mx?"preguntas":"sin preguntas"}</span><select data-ck="${k}" class="in" style="width:72px;padding:6px 8px"${mx?"":" disabled"}>${opts}</select></div>`; }).join("");
     $("#mbSec").querySelectorAll("[data-ck]").forEach(x=>x.onchange=()=>{ cnt[x.dataset.ck]=+x.value; tot(); }); tot(); };
   const tot=()=>{ const n=Object.values(cnt).reduce((a,b)=>a+b,0); $("#mbTot").textContent=n?`${n} preguntas · unos ${Math.max(10,Math.round(n*1.3))} minutos`:""; $("#mbGo").textContent=n?`Asignar quiz · ${n} preguntas`:"Asignar quiz"; };
-  const paintSs=()=>{ const list=(students||[]).filter(x=>x.active!==false&&progsOf(x.stage).some(g=>ENG_RX.test(g))).sort((a,b)=>a.full_name.localeCompare(b.full_name,"es"));
-    $("#mbSs").innerHTML=list.length?list.map(x=>{ const b=studentBook(x); return `<label style="display:flex;gap:10px;align-items:center;font-size:14px"><input type="checkbox" value="${esc(x.id)}" ${b===bk?"checked":""}> ${esc(x.full_name)} <span class="sub" style="margin:0">${esc(b&&B[b]?B[b].name:"sin libro")}</span></label>`; }).join(""):`<p class="sub" style="margin:0">No hay alumnos de inglés activos.</p>`; };
+  const paintSs=()=>{ const MB=B[bk]&&B[bk].subj==="mate", RX=MB?/^Matemáticas$/:ENG_RX, nrm=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""), who=x=>MB&&(B[bk].who||[]).some(w=>nrm(x.full_name).includes(w));
+    const list=(students||[]).filter(x=>x.active!==false&&progsOf(x.stage).some(g=>RX.test(g))).sort((a,b)=>a.full_name.localeCompare(b.full_name,"es"));
+    $("#mbSs").innerHTML=list.length?list.map(x=>{ const b=studentBook(x); return `<label style="display:flex;gap:10px;align-items:center;font-size:14px"><input type="checkbox" value="${esc(x.id)}" ${(MB?who(x):b===bk)?"checked":""}> ${esc(x.full_name)} <span class="sub" style="margin:0">${MB?"Matemáticas":esc(b&&B[b]?B[b].name:"sin libro")}</span></label>`; }).join(""):`<p class="sub" style="margin:0">No hay alumnos ${MB?"de matemáticas":"de inglés"} activos.</p>`; };
   $("#mbB").onchange=()=>{ bk=$("#mbB").value; ua=ub=null; Object.keys(cnt).forEach(k=>delete cnt[k]); paintUnits(); paintSs(); };
   $("#mbA").onchange=()=>{ ua=+$("#mbA").value; if(ub<ua){ ub=ua; $("#mbZ").value=ub; } paintRest(); };
   $("#mbZ").onchange=()=>{ ub=+$("#mbZ").value; if(ua>ub){ ua=ub; $("#mbA").value=ua; } paintRest(); };
@@ -1976,7 +1978,7 @@ function openMQBook(pre){
     if(!n){ m.textContent="Estas unidades aún no tienen preguntas. Elija otras unidades."; return; } if(!a||!b||a>b){ m.textContent="Revise las fechas de la semana."; return; } if(!ss.length){ m.textContent="Elija al menos un alumno."; return; }
     const MN=["January","February","March","April","May","June","July","August","September","October","November","December"], mes=MN[new Date(b+"T12:00:00").getMonth()];
     const cs=BQx.SEC.map(([k])=>cnt[k]?k+cnt[k]:"").filter(Boolean).join(".");
-    const id=Date.now().toString(36), task="mq:"+id+"~"+["book",bk,a,b,n,ua+"-"+ub,cs].join("|"), un=ua===ub?`U${ua}`:`U${ua}–${ub}`, title=`${mes} Quiz · ${B[bk].name} ${un}`;
+    const id=Date.now().toString(36), task="mq:"+id+"~"+["book",bk,a,b,n,ua+"-"+ub,cs].join("|"), un=ua===ub?`U${ua}`:`U${ua}–${ub}`, ES=B[bk].lang==="es", MES=["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"][new Date(b+"T12:00:00").getMonth()], title=ES?`Quiz de ${MES} · ${B[bk].name} ${(ua===ub?(B[bk].un||"")+" "+ua:(B[bk].uns||"")+" "+ua+"–"+ub)}`:`${mes} Quiz · ${B[bk].name} ${un}`;
     const btn=$("#mbGo"); btn.disabled=true; btn.textContent="Asignando…"; let ok=0;
     for(const x of ss){ try{ await rpc("admin_assign_task",{p_student:String(x.id),p_username:x.username,p_task:task,p_title:title+" · due "+b+" · by "+tName()}); ok++; }catch(e){} }
     openModal(`<button class="x" aria-label="Cerrar">×</button><h2>Quiz asignado</h2><p class="sub">${esc(title)} · ${ok} alumno${ok===1?"":"s"} · abre ${esc(a)} y cierra ${esc(b)}</p>

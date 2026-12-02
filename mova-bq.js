@@ -25,17 +25,21 @@
   function parseCnt(s){var c={};String(s||"").split(".").forEach(function(t){var m=/^([gvrlwp])(\d+)$/.exec(t);if(m)c[m[1]]=+m[2];});return c;}
   function opts(right,others,r){return mix([{x:right,ok:true}].concat(others.map(function(o){return {x:o,ok:false};})),r);}
   /* preguntas del quiz digital, en orden por sección */
-  function quiz(b,a,z,cnt){var P=pool(b,a,z),C=parseCnt(cnt),qs=[];
-    mix(P.g).slice(0,C.g||0).forEach(function(it){var g=it.x;qs.push({t:"Grammar",q:g[0],o:opts(g[1],g[2].slice(0,3)),right:g[1],why:g[3]});});
+  function quiz(b,a,z,cnt){var P=pool(b,a,z),C=parseCnt(cnt),qs=[],T=secN(b),ES=lang(b)==="es";
+    mix(P.g).slice(0,C.g||0).forEach(function(it){var g=it.x;qs.push({t:T.g,q:g[0],o:opts(g[1],g[2].slice(0,3)),right:g[1],why:g[3]});});
     var words=P.v.map(function(it){return it.x[1];});
-    mix(P.v).slice(0,C.v||0).forEach(function(it){var v=it.x,oth=mix(words.filter(function(w){return w!==v[1];})).slice(0,3);qs.push({t:"Vocabulary",q:v[0],o:opts(v[1],oth),right:v[1]});});
+    mix(P.v).slice(0,C.v||0).forEach(function(it){var v=it.x,oth=mix(words.filter(function(w){return w!==v[1];})).slice(0,3);qs.push({t:T.v,q:v[0],o:opts(v[1],oth),right:v[1]});});
     var nr=C.r||0;mix(P.r).forEach(function(it){if(nr<=0)return;var R=it.x,pre='<div class="bq-read"><b>'+esc(R.t)+'</b>'+R.x.map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+'</div>';
-      R.q.slice(0,nr).forEach(function(q){qs.push({t:"Reading",pre:pre,q:q[0],o:opts(q[1],q[2]),right:q[1]});nr--;});});
-    mix(P.l).slice(0,C.l||0).forEach(function(it){var l=it.x;qs.push({t:"Listening",q:l[1],say:l[0],lis:1,o:opts(l[2],l[3]),right:l[2]});});
-    mix(P.w).slice(0,C.w||0).forEach(function(it){var px={k:"un",s:it.x};qs.push({t:"Writing",px:px,q:window.MovaPX?MovaPX.title(px):"Put the words in order."});});
-    mix(P.p).slice(0,C.p||0).forEach(function(it){var p=it.x;qs.push({t:"Phonics",q:"Listen and say the words. Which word has a different sound?",say:p[0].join(". "),o:mix(p[0].map(function(w,i){return {x:w,ok:i===p[1]};})),right:p[0][p[1]]});});
+      R.q.slice(0,nr).forEach(function(q){qs.push({t:T.r,pre:pre,q:q[0],o:opts(q[1],q[2]),right:q[1]});nr--;});});
+    mix(P.l).slice(0,C.l||0).forEach(function(it){var l=it.x;qs.push({t:T.l,q:l[1],say:l[0],lis:1,o:opts(l[2],l[3]),right:l[2]});});
+    mix(P.w).slice(0,C.w||0).forEach(function(it){var px={k:"un",s:it.x};qs.push({t:T.w,px:px,q:window.MovaPX?MovaPX.title(px):(ES?"Ordena las palabras.":"Put the words in order.")});});
+    mix(P.p).slice(0,C.p||0).forEach(function(it){var p=it.x;qs.push({t:T.p,q:ES?"Escucha y lee las palabras. ¿Cuál es diferente?":"Listen and say the words. Which word has a different sound?",say:p[0].join(". "),o:mix(p[0].map(function(w,i){return {x:w,ok:i===p[1]};})),right:p[0][p[1]]});});
     return qs;}
-  function label(b,a,z){var B=book(b);return {book:B?B.name:b,units:+a===+z?"Unit "+a:"Units "+a+"–"+z};}
+  function label(b,a,z){var B=book(b),u1=(B&&B.un)||"Unit",u2=(B&&B.uns)||"Units";return {book:B?B.name:b,units:+a===+z?u1+" "+a:u2+" "+a+"–"+z};}
+  /* Libros en español (matemáticas): nombres de sección e idioma propios del libro */
+  function lang(b){var B=book(b);return (B&&B.lang)||"en";}
+  function secOf(b){var B=book(b),S=(B&&B.sec)||{};return SEC.map(function(x){return [x[0],S[x[0]]||x[1],x[2]];});}
+  function secN(b){var o={};secOf(b).forEach(function(x){o[x[0]]=x[1];});return o;}
 
   /* ---------- Worksheets ---------- */
   var CSS='.bq-read{background:#FFF8E6;border-radius:18px;padding:12px 15px;margin:10px 0 4px;font-size:14.5px;line-height:1.55}.bq-read b{display:block;font-size:15.5px;margin-bottom:2px}.bq-read p{margin:6px 0}'+
@@ -169,5 +173,5 @@
       host.querySelector("#bqP").onclick=function(){var el=document.getElementById("sheet");if(!el){el=document.createElement("div");el.id="sheet";document.body.appendChild(el);}el.innerHTML=(st.mode==="gram"||st.mode==="voc"||st.mode==="read")?sheet2(b,a,z,st.mode,st.key):sheet(b,a,z,st);setTimeout(function(){window.print();},150);};}
     draw();}
 
-  window.MovaBQ={SEC:SEC,DEF:DEF,pool:pool,avail:avail,quiz:quiz,label:label,sheet:sheet,sheet2:sheet2,ws:ws,range:range,has:function(b,n){return !!bank(b)[n];}};
+  window.MovaBQ={SEC:SEC,DEF:DEF,lang:lang,secOf:secOf,pool:pool,avail:avail,quiz:quiz,label:label,sheet:sheet,sheet2:sheet2,ws:ws,range:range,has:function(b,n){return !!bank(b)[n];}};
 })();
