@@ -281,7 +281,7 @@ function buildBoleta(s, all, y, mo, ev, cur, nx){
   if(ws){ const hom=/homophone/i.test(ws); vh+=`<div class="wl"><small>Word study · ${e(ws.charAt(0).toUpperCase()+ws.slice(1))}</small><div style="font-size:11.3px;color:#2E3348">${hom?`Distingue palabras que suenan igual pero difieren en escritura y significado: <span class="wd" style="background:#FFE6F2">their / there</span> <span class="wd" style="background:#FFE6F2">to / two</span> <span class="wd" style="background:#FFE6F2">won / one</span>`:`Analiza la formación de palabras para ampliar su vocabulario y comprender términos nuevos.`}</div></div>`; }
   const uT=book?book.units.filter(u=>u.n>=+bp.f&&u.n<=+bp.t).map(u=>u.t).filter(t=>t&&!/^Unit\b/i.test(t)):[];
   const theme=uT.length?uT[uT.length-1]:"";
-  const qq=k=>by[k]&&by[k][1]?`, con un desempeño de ${by[k][0]} de ${by[k][1]} en el quiz`:"";
+  const qq=k=>by[k]&&by[k][1]&&by[k][0]/by[k][1]>=0.6?`, con un desempeño de ${by[k][0]} de ${by[k][1]} en el quiz`:"";
   const rl=[`<li><b>Reading:</b> ${kid?`lee textos breves${theme?` sobre <i>${e(theme)}</i>`:" relacionados con la unidad"}, identifica información específica y responde preguntas de comprensión.`:`a partir de textos académicos y literarios${theme?` sobre <i>${e(theme)}</i>`:" de la unidad"}, identifica la idea principal, realiza inferencias y analiza los recursos que utiliza el autor.`}</li>`,
     `<li><b>Listening:</b> ${kid?"comprende instrucciones, diálogos y audios breves relacionados con los temas de la unidad":"comprende información general y específica en audios de nivel académico"}${qq("Listening")}.</li>`];
   const cx=bt.g.some(t=>/complex|compound|subordinat/i.test(t));
@@ -296,14 +296,17 @@ function buildBoleta(s, all, y, mo, ev, cur, nx){
   const unitLbl=book?bkRange(bp).replace(/^Units /,"Unidades ").replace(/^Unit /,"Unidad "):"";
   /* Fortalezas y áreas */
   const QL2=Object.assign({},QL,{Vocabulary:"Vocabulario de la unidad",Grammar:"Gramática de la unidad"});
+  const FD={Vocabulary:"Reconoce y utiliza las palabras de la unidad.",Grammar:"Aplica las estructuras de la unidad.",Reading:"Comprende textos y localiza información clave.",Listening:"Comprende la información de los audios.",Writing:"Redacta oraciones claras y bien estructuradas.",Phonics:"Relaciona correctamente sonido y escritura.",Speaking:"Se expresa con seguridad."};
+  const AD={Vocabulary:"Ampliar y consolidar el vocabulario.",Grammar:"Consolidar las estructuras de la unidad.",Reading:"Fortalecer la comprensión de textos.",Listening:"Fortalecer la comprensión auditiva.",Writing:"Practicar la redacción de oraciones completas.",Phonics:"Practicar la relación entre sonido y escritura.",Speaking:"Ganar fluidez y seguridad al hablar."};
   const fo=[], ar=[], seen=new Set();
-  Object.keys(by).forEach(k=>{ const v=by[k]; if(!v||!v[1]) return; const p=v[0]/v[1]; (p>=0.8?fo:ar).push([QL2[k]||k,`${v[0]}/${v[1]}`,p]); });
-  if(fo.length<4&&wg!=null&&wg>=8.5) fo.push(["Quiz escrito",wg.toFixed(1),wg/10]);
-  tasks.forEach(x=>{ const p=pct(x); if(p==null||p>=70) return; const n=tN(x.t).replace(/ · .*$/,""); if(seen.has(n.toLowerCase())) return; seen.add(n.toLowerCase()); ar.push([n,"Gramática",p/100]); });
-  if(ev.sp&&SPK_PCT[ev.sp]<85) ar.push(["Fluidez al hablar","Speaking",SPK_PCT[ev.sp]/100]); else if(ev.sp) fo.push(["Expresión oral","Speaking",SPK_PCT[ev.sp]/100]);
-  if(ev.sp&&SPK_PCT[ev.sp]>=65&&SPK_PCT[ev.sp]<85&&fo.length<4) fo.push(["Seguridad al expresarse","Speaking",SPK_PCT[ev.sp]/100]);
+  Object.keys(by).forEach(k=>{ const v=by[k]; if(!v||!v[1]) return; const p=v[0]/v[1]; if(p>=0.6) fo.push([QL2[k]||k,FD[k]||"",p]); else ar.push([QL2[k]||k,AD[k]||"",p]); });
+  if(wg!=null&&wg>=8) fo.push(["Evaluación escrita","Muy buen desempeño en su quiz escrito.",wg/10]);
+  if(ev.sp&&SPK_PCT[ev.sp]>=85) fo.push(["Expresión oral","Se comunica con seguridad y claridad.",SPK_PCT[ev.sp]/100]);
+  else if(ev.sp&&SPK_PCT[ev.sp]>=45) fo.push(["Participación oral","Participa cada vez con más seguridad.",SPK_PCT[ev.sp]/100]);
+  if(ev.sp&&SPK_PCT[ev.sp]<85&&!ar.some(x=>/Speaking|Fluidez/.test(x[0]))) ar.push(["Fluidez al hablar",AD.Speaking,SPK_PCT[ev.sp]/100]);
+  fo.push(["Disposición en clase","Muestra interés, esfuerzo y buena actitud.",0.5]);
   fo.sort((a,b)=>b[2]-a[2]); ar.sort((a,b)=>a[2]-b[2]);
-  const li2=a=>`<div><span>${e(a[0])}</span><b>${e(a[1])}</b></div>`;
+  const li2=a=>`<div class="fi"><span>${e(a[0])}</span><small>${e(a[1])}</small></div>`;
   /* Resultados */
   const spP=SPK_PCT[ev.sp]||0;
   const skg=Object.keys(by).map(k=>`<div><span>${e(k)}</span><b>${by[k][0]}/${by[k][1]}</b></div>`).join("");
@@ -358,7 +361,7 @@ h2{margin:0;font-size:13px;font-weight:800;color:#1E2A55;letter-spacing:.06em;te
 .tr .h{justify-content:center}.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini div{border-top:4px solid var(--c);background:#F7F8FB;border-radius:10px;padding:8px 10px;display:flex;flex-direction:column}.mini b{font-size:20px;color:#1E2A55;line-height:1.1}.mini span{font-size:11px;color:#4E5468}
 .fb{border:1.5px solid #E3E5EE;border-radius:12px;padding:10px 14px;display:flex;flex-direction:column;gap:4px;border-top:4px solid var(--c)}
 .fb h3{margin:0 0 2px;font-size:13px;color:#1E2A55}.fb h3 small{font-weight:600;color:#6A6F85;font-size:11px;margin-left:6px}
-.fb div{display:flex;justify-content:space-between;gap:8px;font-size:11.8px;padding:2px 0}.fb div b{color:#1E2A55;font-size:11.5px;white-space:nowrap}.fb p{margin:0;font-size:11.5px;color:#4E5468}
+.fb div{display:flex;justify-content:space-between;gap:8px;font-size:11.8px;padding:2px 0}.fb div b{color:#1E2A55;font-size:11.5px;white-space:nowrap}.fb .fi{display:block;padding:3px 0 3px 14px;position:relative;line-height:1.35}.fb .fi:before{content:"";position:absolute;left:0;top:8px;width:7px;height:7px;border-radius:50%;background:var(--c)}.fb .fi span{font-weight:700;color:#1E2A55;display:block}.fb .fi small{color:#4E5468;font-size:11px}.fb p{margin:0;font-size:11.5px;color:#4E5468}
 .ob{background:#F7F8FB;border-left:4px solid #1E2A55;border-radius:10px;padding:10px 16px;font-size:12.2px;line-height:1.55;color:#2E3348;white-space:pre-line}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stats div{border:1.5px solid #E3E5EE;border-radius:12px;padding:8px 16px;display:flex;flex-direction:column;border-top:4px solid var(--c)}.stats b{font-size:22px;color:#1E2A55;line-height:1.15}.stats span{font-size:12px;color:#3D4258;font-weight:500}
 .g2{display:grid;grid-template-columns:1.1fr 1fr;gap:12px}
@@ -390,8 +393,8 @@ h2{margin:0;font-size:13px;font-weight:800;color:#1E2A55;letter-spacing:.06em;te
 <h2>Lo que aprendió este mes${unitLbl?" · "+e(unitLbl):""}</h2>
 <div class="tb">${areas}</div>
 <div class="fr">
- <div class="fb" style="--c:#9DDCC0"><h3>Fortalezas de ${MESES[mo].toLowerCase()}</h3>${fo.slice(0,4).map(li2).join("")||`<p>Seguimos construyendo sus bases.</p>`}</div>
- <div class="fb" style="--c:#F6D776"><h3>Áreas de reforzamiento<small>${MESES[(mo+1)%12]}</small></h3>${ar.slice(0,4).map(li2).join("")||`<p>Mantendremos el ritmo de trabajo.</p>`}</div>
+ <div class="fb" style="--c:#9DDCC0"><h3>Fortalezas de ${MESES[mo].toLowerCase()}</h3>${(days.size>=4&&fo.length<4?fo.concat([["Práctica constante","Practicó en la plataforma durante el mes.",0.4]]):fo).slice(0,4).map(li2).join("")}</div>
+ <div class="fb" style="--c:#F6D776"><h3>Seguiremos fortaleciendo<small>${MESES[(mo+1)%12]}</small></h3>${ar.slice(0,3).map(li2).join("")||`<p>Mantendremos el ritmo de trabajo.</p>`}</div>
 </div></div>
 <div class="ft"><span>MOVA Centro Pedagógico · Monterrey, N.L. · @movacp.mx</span><span>Página 1 de 2</span></div></div></div>`;
   const pracTxt=(tasks.length?(tDone===tasks.length?"Completó todas las tareas asignadas por su maestra":`Completó ${tDone} de ${tasks.length} tareas asignadas por su maestra`):"Trabajó en la plataforma como complemento de sus clases")+(days.size>=6?" y practicó de manera constante durante el mes, reforzando la gramática y la lectura de la unidad.":days.size>=1?`, con ${days.size} ${days.size===1?"día":"días"} de práctica durante el mes.`:".");
