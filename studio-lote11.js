@@ -4442,6 +4442,134 @@ READINGS.push(
     ]
   }
 );
+READINGS.push(
+  {
+    id: "teens-viral-challenges", level: "B1+", stage: "teens", topic: "Technology", title: "Behind the Viral Challenge",
+    description: "Why do millions of teenagers copy the same video, and when does a challenge stop being fun?",
+    text: [
+      "Every few weeks, a new challenge appears on social media. Someone posts a video doing a dance, trying a strange food or completing a difficult trick, and within days thousands of people have copied it. Some challenges have raised money for good causes, while others have sent teenagers to the hospital.",
+      "Why are they so popular? Psychologists say that challenges combine three things that teenagers find hard to resist: a clear goal, an audience and the feeling of belonging to a group. When your friends have already posted their version, not taking part can feel like being left out.",
+      "The problem is that social media apps reward videos that get a strong reaction. A safe dance video gets a few likes, but a risky stunt may be shared millions of times. As a result, some challenges become more extreme as they spread, and the people copying them often don't know how the original video was filmed or whether it was even real.",
+      "Many schools in Mexico now talk to students about this. Their advice is simple: before you copy a challenge, stop and ask three questions. Could someone get hurt? Would I do this if nobody was watching? Who benefits if this video goes viral?",
+      "Not every challenge is dangerous, of course. Some have encouraged people to read more, pick up litter or learn a new skill. The difference is not the trend itself, but the choice each person makes before pressing record."
+    ],
+    vocab: [["challenge", "an activity that people are invited to try and share online"], ["resist", "to stop yourself from doing something you want to do"], ["left out", "not included in a group"], ["stunt", "a dangerous action done to impress people"], ["spread", "to reach more and more people"]],
+    questions: [
+      ["According to psychologists, what three things make challenges attractive?",["a goal, an audience and belonging to a group","money, fame and free products","music, dancing and friends","school, family and sports"]],
+      ["Why do some challenges become more extreme?",["Apps reward videos that get strong reactions.","Teenagers are bored at school.","Schools ask students to try them.","The original videos are always real."]],
+      ["What problem does the writer mention about copying videos?",["People often don't know how the original was filmed.","The videos are too long.","Nobody watches the copies.","Copying is illegal in Mexico."]],
+      ["Which question do schools suggest asking?",["Would I do this if nobody was watching?","How many followers do I have?","Which app is the most popular?","Is this video funny enough?"]],
+      ["What is the writer's main message?",["The choice each person makes matters more than the trend.","All challenges should be banned.","Social media is always dangerous.","Only adults should post challenges."]],
+      ["What can you infer about the writer's attitude?",["balanced: aware of risks but not against all challenges","completely against social media","very enthusiastic about stunts","not interested in the topic"]],
+      ["What does “left out” mean in “can feel like being left out”?",["not included","very tired","on the right side","famous"]]
+    ]
+  },
+  {
+    id: "teens-bees-feed-the-world", level: "B1+", stage: "teens", topic: "Science", title: "Small Bees, Big Job",
+    description: "Without bees, our plates would look very different. Why are they in trouble, and how can we help?",
+    text: [
+      "Think about your breakfast this morning. If you had fruit, coffee, chocolate or even a glass of orange juice, there is a good chance a bee helped to produce it. Bees carry pollen from one flower to another, a process called pollination, which allows many plants to make fruit and seeds.",
+      "Scientists estimate that around three out of every four of the world's main food crops depend, at least partly, on pollinators such as bees, butterflies and bats. Without them, foods like avocados, strawberries, almonds and many vegetables would become much more expensive, and some might almost disappear from supermarkets.",
+      "Unfortunately, bee populations have decreased in many parts of the world. Several causes have been identified: pesticides that are sprayed on crops, the loss of wild flowers as cities grow, new diseases and changes in temperature. When several of these problems happen at the same time, a colony can collapse in just a few months.",
+      "The good news is that ordinary people can make a difference. Planting native flowers on a balcony or in a school garden gives bees food. Avoiding chemical sprays at home protects them. Buying honey from local beekeepers supports people who take care of healthy colonies.",
+      "In Mexico, there are also native bees that don't sting. The Maya have kept one of these species, the melipona bee, for more than a thousand years. Protecting bees, then, is not only about food. It is also about protecting a part of our history."
+    ],
+    vocab: [["pollen", "a fine powder produced by flowers"], ["crop", "a plant grown in large amounts for food"], ["pesticide", "a chemical used to kill insects on plants"], ["colony", "a large group of bees living together"], ["native", "originally from a particular place"]],
+    questions: [
+      ["What is pollination?",["carrying pollen from one flower to another","making honey in a hive","spraying crops with water","planting seeds in a garden"]],
+      ["About how many of the main food crops depend partly on pollinators?",["three out of four","one out of ten","half of them","all of them"]],
+      ["Which of these is NOT given as a cause of bee decline?",["too much honey production","pesticides","loss of wild flowers","new diseases"]],
+      ["What can ordinary people do to help?",["plant native flowers","buy more pesticides","cut down wild flowers","keep bees as pets"]],
+      ["What is special about the melipona bee?",["It doesn't sting and has been kept by the Maya for centuries.","It only lives in Europe.","It produces chocolate.","It is the biggest bee in the world."]],
+      ["Why does the writer say protecting bees is about history too?",["Some bees are part of Maya tradition.","Bees appear in history books.","Bees are very old animals.","Museums keep bees."]],
+      ["What does “collapse” mean in “a colony can collapse”?",["suddenly fail or stop working","grow very fast","move to a new place","make more honey"]]
+    ]
+  },
+  {
+    id: "teens-message-in-a-bottle", level: "B1+", stage: "teens", topic: "Story", title: "The Message in the Bottle",
+    description: "Diego finds an old bottle on the beach. Inside, there is a letter written more than twenty years ago.",
+    text: [
+      "Diego had been walking along the beach in Tampico for almost an hour when he saw something shining in the sand. At first he thought it was just another piece of trash, but when he picked it up, he realized it was a green glass bottle with a cork. Inside, rolled up tightly, there was a piece of paper.",
+      "Back at his grandmother's house, he carefully pulled out the paper. The handwriting was neat but faded. “My name is Elena,” it said. “I am twelve years old and today, June 3rd, 2003, I am throwing this bottle into the sea from Galveston, Texas. If you find it, please write to me.” At the bottom there was an address.",
+      "Diego's grandmother laughed when she saw it. “That girl must be a grown woman now,” she said. “She has probably moved many times.” But Diego couldn't stop thinking about it. That night, he searched online and found a teacher in Texas called Elena Ramos who had grown up in Galveston.",
+      "He wrote her a short message, attaching a photo of the letter. He didn't expect an answer. Two days later, however, his phone buzzed. “I can't believe it,” Elena wrote. “I had completely forgotten about that bottle. My students won't believe this story!”",
+      "A few weeks later, Diego received a package from Texas. Inside, there was a book about the ocean and a note: “Thank you for proving that some messages always find their way.” Now the old bottle sits on Diego's shelf, next to the new letter."
+    ],
+    vocab: [["cork", "a small piece of material used to close a bottle"], ["faded", "less bright or clear than before"], ["handwriting", "the way a person writes with a pen"], ["buzz", "to make a short vibrating sound"], ["prove", "to show that something is true"]],
+    questions: [
+      ["Where did Diego find the bottle?",["on a beach in Tampico","in his grandmother's house","in Galveston, Texas","at school"]],
+      ["When was the letter written?",["in 2003","last year","in 1993","in 2013"]],
+      ["What did Diego's grandmother think?",["Elena had probably moved many times.","The letter was a joke.","Diego should throw it away.","Elena was still twelve."]],
+      ["How did Diego find Elena?",["He searched online.","His grandmother knew her.","He went to Texas.","He wrote to the address."]],
+      ["How did Elena feel when she got Diego's message?",["surprised","angry","bored","worried"]],
+      ["What did Diego receive in the package?",["a book about the ocean and a note","another bottle","a photo of Elena","money"]],
+      ["What can you infer about Diego?",["He is curious and doesn't give up easily.","He doesn't like the beach.","He is afraid of strangers.","He prefers to stay at home."]]
+    ]
+  },
+  {
+    id: "teens-your-first-budget", level: "B1+", stage: "teens", topic: "Life Skills", title: "Your First Budget",
+    description: "Where does your money go? A simple plan can help you save for the things that really matter.",
+    text: [
+      "Mariana gets 500 pesos a month from her parents and sometimes earns extra money babysitting her neighbors' kids. Last month she wanted to buy a pair of concert tickets, but when the day came, she had only 80 pesos left. “I don't even know where my money went,” she said.",
+      "Many teenagers feel the same way. Small purchases, like snacks, drinks or in-game items, don't seem important on their own, but together they can add up to a surprising amount. That is why financial experts recommend making a budget: a simple plan that shows how much money comes in and where it goes.",
+      "A popular method is to divide your money into three parts. The first part is for needs, such as transport or school materials. The second part is for wants, like going to the movies or buying clothes. The third part, which many people forget, is for savings. Even saving ten percent every month can make a big difference over a year.",
+      "The most important step is to write everything down for one month. You can use a notebook or a free app. At the end of the month, look at your list and ask yourself which expenses made you happy and which ones you could easily live without.",
+      "After two months of keeping a budget, Mariana noticed that she spent almost 200 pesos a month on snacks at school. She started bringing food from home, and by the end of the year she had saved enough for the concert. “This time,” she says, “I knew exactly where my money was.”"
+    ],
+    vocab: [["budget", "a plan for how to spend and save money"], ["purchase", "something that you buy"], ["add up", "to become a large amount when combined"], ["expense", "money that you spend on something"], ["savings", "money that you keep for the future"]],
+    questions: [
+      ["What was Mariana's problem at the beginning?",["She didn't have enough money for concert tickets.","She lost her wallet.","Her parents stopped giving her money.","The concert was cancelled."]],
+      ["Why are small purchases a problem, according to the text?",["Together they can add up to a lot.","They are always expensive.","They are not allowed at school.","They are bad for your health."]],
+      ["What are the three parts of the budget method?",["needs, wants and savings","food, clothes and games","school, family and friends","cash, cards and apps"]],
+      ["What is the most important step, according to the writer?",["writing everything down for one month","stopping all purchases","asking parents for more money","opening a bank account"]],
+      ["How much did Mariana spend on snacks each month?",["almost 200 pesos","500 pesos","80 pesos","ten pesos"]],
+      ["What changed for Mariana by the end of the year?",["She saved enough for the concert.","She stopped babysitting.","She lost interest in concerts.","She spent all her money on snacks."]],
+      ["What does “live without” mean in “expenses you could easily live without”?",["not need","pay for","forget about","share with others"]]
+    ]
+  },
+  {
+    id: "teens-phones-at-school", level: "B1+", stage: "teens", topic: "Education", title: "Should Phones Be Banned at School?",
+    description: "Some countries have banned phones in classrooms. Two students explain why they agree or disagree.",
+    text: [
+      "In recent years, several countries, including France, the Netherlands and Brazil, have introduced rules that limit or ban the use of mobile phones in schools. Supporters say that students concentrate better without notifications, while critics believe phones can be useful learning tools. We asked two sixteen-year-old students in Monterrey for their opinions.",
+      "Andrea is in favor of a ban. “When my phone is on the desk, I check it every few minutes, even if nobody has written to me,” she explains. “At my cousin's school, phones are kept in lockers until the end of the day. She says that people talk more at break and that classes feel calmer.” Andrea also thinks a ban could reduce cyberbullying during school hours.",
+      "Emilio disagrees. “We use our phones to look up words, take photos of the board and do quizzes,” he says. “Banning them completely seems old-fashioned. Instead, schools should teach us how to use them responsibly. If we never learn self-control at school, how will we manage at university or at work?” He also points out that some parents want to be able to contact their children in an emergency.",
+      "Many teachers suggest a middle ground: phones are allowed, but only when the teacher says they are needed for an activity. The rest of the time they stay in bags, switched to silent.",
+      "Both students agree on one thing: the decision should not be made only by adults. “Ask us,” says Emilio. “We're the ones who use them every day.”"
+    ],
+    vocab: [["ban", "to officially say that something is not allowed"], ["notification", "a message that appears on your phone"], ["locker", "a small cupboard where you keep your things at school"], ["responsibly", "in a careful and sensible way"], ["middle ground", "a position between two opposite opinions"]],
+    questions: [
+      ["Which countries are mentioned as limiting phones in schools?",["France, the Netherlands and Brazil","Mexico, Spain and Chile","the US, Canada and Japan","Italy, Germany and Peru"]],
+      ["Why does Andrea support a ban?",["She checks her phone too often when it's on the desk.","She doesn't have a phone.","Her teachers asked her to.","Phones are too expensive."]],
+      ["What happens at Andrea's cousin's school?",["Phones stay in lockers until the end of the day.","Students use tablets instead.","Phones are allowed all day.","There are no breaks."]],
+      ["What is Emilio's main argument?",["Schools should teach students to use phones responsibly.","Phones should be banned completely.","Students should not do quizzes.","Teachers use phones too much."]],
+      ["What middle ground do many teachers suggest?",["Phones only when the teacher says they're needed.","No phones for anyone, ever.","Phones only for students over eighteen.","Phones only during exams."]],
+      ["On what point do both students agree?",["Students should be part of the decision.","Phones should be banned.","Parents should decide.","Phones are useless."]],
+      ["What is the purpose of this text?",["to present two opinions on a debate","to sell new phones","to explain how phones work","to tell a funny story"]]
+    ]
+  },
+  {
+    id: "teens-vinyl-comeback", level: "B1+", stage: "teens", topic: "Music", title: "Why Is Vinyl Back?",
+    description: "In a world of streaming, more and more young people are buying records. What is the attraction?",
+    text: [
+      "Twenty years ago, many people believed that vinyl records were finished. First CDs and then digital downloads had replaced them, and streaming seemed to be the final step: millions of songs available instantly on a phone. And yet, in the last decade, sales of vinyl records have grown year after year, and a large part of the buyers are young people.",
+      "Why would someone who has grown up with streaming pay for a large, fragile disc? Part of the answer is that a record is something you can hold. It has a cover, sometimes with artwork, lyrics or posters inside. For many fans, owning an album on vinyl is a way to show that they really love an artist, not just that they listened to a song once.",
+      "Others talk about the experience. To listen to a record, you have to choose it, take it out of its cover and put the needle down carefully. You usually listen to the whole side, in the order the artist intended, instead of skipping from song to song. Some people say this makes listening feel more like an event.",
+      "Of course, vinyl also has disadvantages. Records are expensive, they take up a lot of space and they can be scratched easily. A good record player can cost more than a year of streaming.",
+      "Most young collectors, however, don't see vinyl and streaming as enemies. They discover new music on their phones and then buy records of the albums they love most. In other words, the old format has not replaced the new one; it has found a new place next to it."
+    ],
+    vocab: [["record", "a flat round disc that plays music"], ["fragile", "easily broken or damaged"], ["artwork", "pictures and designs made for something"], ["needle", "the thin pointed part of a record player"], ["scratch", "to damage a surface with a sharp object"]],
+    questions: [
+      ["What did many people believe twenty years ago?",["that vinyl records were finished","that streaming would disappear","that CDs were too expensive","that music would be free"]],
+      ["Who is buying a large part of vinyl records today?",["young people","only old collectors","radio stations","musicians"]],
+      ["Why do some fans like owning vinyl?",["It shows that they really love an artist.","It is cheaper than streaming.","It fits in a pocket.","It has more songs."]],
+      ["How is listening to a record different, according to the text?",["You usually listen to a whole side in order.","You can skip songs more easily.","You need the Internet.","It is faster than streaming."]],
+      ["Which is a disadvantage of vinyl?",["Records can be scratched easily.","Records have no artwork.","Records only play one song.","Records don't need space."]],
+      ["How do most young collectors use streaming and vinyl?",["They discover music online and buy their favorite albums on vinyl.","They only use vinyl.","They only use streaming.","They sell their records to buy phones."]],
+      ["What does the last sentence suggest?",["Vinyl and streaming can exist together.","Streaming will soon disappear.","Vinyl has replaced streaming.","Nobody listens to music anymore."]]
+    ]
+  }
+);
 Object.assign(READING_ART, {
   "kids-halloween-night": scene(NI, `${moon(262, 44)}${bat(70, 40)}${bat(200, 30, .8)}<rect y="148" width="320" height="32" fill="${NI2}"/>${pumpkin(160, 118, .62)}
     <g transform="translate(80 120)"><circle cy="-22" r="13" fill="#16131F"/><path d="M-12-30l4-14 6 10zM12-30l-4-14-6 10z" fill="#16131F"/><circle cx="-5" cy="-23" r="2.4" fill="${GO}"/><circle cx="5" cy="-23" r="2.4" fill="${GO}"/><rect x="-12" y="-10" width="24" height="34" rx="10" fill="#16131F"/><path d="M12 14q22-6 16-30" stroke="#16131F" stroke-width="5" fill="none" stroke-linecap="round"/></g>
