@@ -2010,7 +2010,7 @@ Object.assign(READING_ART, {
 READINGS.push(
   /* ---------- Pre-A1 ---------- */
   {
-    id: "children-my-bedroom", level: "Pre-A1", stage: "children", topic: "Home", title: "My Bedroom",
+    id: "children-my-bedroom", level: "A1", stage: "children", topic: "Home", title: "My Bedroom",
     description: "Come and see Emma’s favorite room in the house.",
     text: [
       "Hello! I am Emma. I am nine. This is my bedroom.",
@@ -2031,7 +2031,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-my-best-friend", level: "Pre-A1", stage: "children", topic: "Friends", title: "My Best Friend",
+    id: "children-my-best-friend", level: "A1", stage: "children", topic: "Friends", title: "My Best Friend",
     description: "Tomás tells us about his best friend, Leo.",
     text: [
       "My name is Tomás. My best friend is Leo.",
@@ -2053,7 +2053,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-whats-the-weather", level: "Pre-A1", stage: "children", topic: "Weather", title: "What’s the Weather Like?",
+    id: "children-whats-the-weather", level: "A1", stage: "children", topic: "Weather", title: "What’s the Weather Like?",
     description: "Sun, rain, wind and snow: weather around the world.",
     text: [
       "Today it is sunny in Monterrey. It is very hot!",
@@ -2074,7 +2074,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-at-the-zoo", level: "Pre-A1", stage: "children", topic: "Animals", title: "A Trip to the Zoo",
+    id: "children-at-the-zoo", level: "A1", stage: "children", topic: "Animals", title: "A Trip to the Zoo",
     description: "Mía’s class visits the zoo. Which animal is her favorite?",
     text: [
       "Today my class is at the zoo. It is fun!",
@@ -2095,7 +2095,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-my-week", level: "Pre-A1", stage: "children", topic: "Daily Life", title: "My Busy Week",
+    id: "children-my-week", level: "A1", stage: "children", topic: "Daily Life", title: "My Busy Week",
     description: "Every day of the week, Daniel does something different.",
     text: [
       "I am Daniel. My week is very busy!",
@@ -2795,7 +2795,7 @@ READINGS.push(
 
   /* ---------- B2 ---------- */
   {
-    id: "children-life-on-the-space-station", level: "B2", stage: "children", topic: "Science", title: "Life on the International Space Station",
+    id: "children-life-on-the-space-station", level: "B1+", stage: "children", topic: "Science", title: "Life on the International Space Station",
     description: "How do astronauts eat, sleep and exercise 400 kilometers above Earth?",
     text: [
       "About 400 kilometers above our heads, the International Space Station (ISS) travels around the Earth at roughly 28,000 kilometers per hour. That is so fast that it completes an orbit every ninety minutes, which means astronauts on board see around sixteen sunrises and sixteen sunsets every day.",
@@ -2816,7 +2816,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-secret-language-of-elephants", level: "B2", stage: "children", topic: "Animals", title: "The Secret Language of Elephants",
+    id: "children-secret-language-of-elephants", level: "B1+", stage: "children", topic: "Animals", title: "The Secret Language of Elephants",
     description: "Elephants call each other by name and “hear” through their feet.",
     text: [
       "Elephants are famous for their size and their memory, but scientists are discovering that their communication is far more complex than anyone imagined.",
@@ -2837,7 +2837,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-the-city-in-the-jungle", level: "B2", stage: "children", topic: "History", title: "The City in the Jungle",
+    id: "children-the-city-in-the-jungle", level: "B1+", stage: "children", topic: "History", title: "The City in the Jungle",
     description: "Calakmul was once one of the most powerful Maya cities. Today, the jungle protects its secrets.",
     text: [
       "Deep in the jungle of Campeche, in southern Mexico, stand the ruins of Calakmul, a city that was once among the most powerful in the Maya world. Between roughly 500 and 700 AD, it was home to tens of thousands of people and controlled a network of smaller cities across the region.",
@@ -2858,7 +2858,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-can-you-believe-everything-online", level: "B2", stage: "children", topic: "Media", title: "Can You Believe Everything Online?",
+    id: "children-can-you-believe-everything-online", level: "B1+", stage: "children", topic: "Media", title: "Can You Believe Everything Online?",
     description: "How to become a detective of the information you see on the internet.",
     text: [
       "Every day, we see hundreds of headlines, videos and images online. Some are accurate, some are mistaken, and some are deliberately false. Learning to tell the difference is one of the most useful skills you can develop.",
@@ -2879,7 +2879,7 @@ READINGS.push(
     ]
   },
   {
-    id: "children-story-of-the-olympics", level: "B2", stage: "children", topic: "Sports", title: "From Olympia to the Modern Games",
+    id: "children-story-of-the-olympics", level: "B1+", stage: "children", topic: "Sports", title: "From Olympia to the Modern Games",
     description: "The Olympic Games began nearly 2,800 years ago. A lot has changed.",
     text: [
       "The first recorded Olympic Games took place in 776 BC in Olympia, a religious site in ancient Greece dedicated to the god Zeus. For the first few competitions, there was only one event: a sprint of about 192 meters called the stadion. The winner was a cook named Koroibos.",
@@ -2954,7 +2954,7 @@ Object.assign(READING_ART, {
 READINGS.push(
   /* ---------- Pre-A1 ---------- */
   {
-    id: "teens-my-weekend", level: "Pre-A1", stage: "teens", topic: "Free Time", title: "My Weekend",
+    id: "teens-my-weekend", level: "A1", stage: "teens", topic: "Free Time", title: "My Weekend",
     description: "Andrea tells us what she does on Saturday and Sunday.",
     text: [
       "Hi! I’m Andrea. I’m fourteen and I live in Monterrey.",
@@ -2975,7 +2975,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-my-timetable", level: "Pre-A1", stage: "teens", topic: "School", title: "My School Timetable",
+    id: "teens-my-timetable", level: "A1", stage: "teens", topic: "School", title: "My School Timetable",
     description: "What classes does Iker have on Monday?",
     text: [
       "My name is Iker. I’m in ninth grade. This is my Monday.",
@@ -2996,7 +2996,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-food-i-like", level: "Pre-A1", stage: "teens", topic: "Food", title: "Food I Like (and Don’t Like)",
+    id: "teens-food-i-like", level: "A1", stage: "teens", topic: "Food", title: "Food I Like (and Don’t Like)",
     description: "Mateo has strong opinions about food.",
     text: [
       "I’m Mateo. I love food, but I don’t like everything!",
@@ -3018,7 +3018,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-my-city", level: "Pre-A1", stage: "teens", topic: "Places", title: "My City: Monterrey",
+    id: "teens-my-city", level: "A1", stage: "teens", topic: "Places", title: "My City: Monterrey",
     description: "Leo shows us his favorite places in his city.",
     text: [
       "I’m Leo, and this is my city. It’s Monterrey, in the north of Mexico.",
@@ -3039,7 +3039,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-my-music", level: "Pre-A1", stage: "teens", topic: "Music", title: "My Music",
+    id: "teens-my-music", level: "A1", stage: "teens", topic: "Music", title: "My Music",
     description: "Music is a big part of Daniela’s day.",
     text: [
       "Hi! I’m Daniela. Music is my life!",
@@ -3979,7 +3979,7 @@ READINGS.push(
 
   /* ---------- C2 ---------- */
   {
-    id: "teens-the-uses-of-failure", level: "C2", stage: "teens", topic: "Philosophy", title: "The Uses of Failure",
+    id: "teens-the-uses-of-failure", level: "C1", stage: "teens", topic: "Philosophy", title: "The Uses of Failure",
     description: "We celebrate success. Perhaps we should study failure more closely.",
     text: [
       "Contemporary culture has a curious relationship with failure. On the one hand, it is endlessly romanticized: entrepreneurs boast of their early bankruptcies, and motivational slogans exhort us to “fail fast.” On the other, the actual experience of failing, a rejected application, a lost competition, a disappointing grade, remains something most of us go to considerable lengths to conceal. We admire failure retrospectively, once it has been redeemed by eventual success, but we rarely tolerate it in the present tense.",
@@ -4004,7 +4004,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-who-owns-creativity", level: "C2", stage: "teens", topic: "Art", title: "Who Owns an Idea?",
+    id: "teens-who-owns-creativity", level: "C1", stage: "teens", topic: "Art", title: "Who Owns an Idea?",
     description: "Every artist borrows. So where does inspiration end and copying begin?",
     text: [
       "Few notions are as cherished in Western culture as that of the original genius, the solitary artist who conjures something entirely new from nothing. The history of art, however, tells a rather different story. Shakespeare borrowed the plot of Romeo and Juliet almost wholesale from an English poem published decades earlier; jazz musicians routinely built new melodies over the chord progressions of popular songs; and entire genres, from hip-hop to collage, are founded on the creative reuse of existing material. Creativity, it seems, is less an act of creation from nothing than one of recombination.",
@@ -4028,7 +4028,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-the-tyranny-of-metrics", level: "C2", stage: "teens", topic: "Society", title: "When a Measure Becomes a Target",
+    id: "teens-the-tyranny-of-metrics", level: "C1", stage: "teens", topic: "Society", title: "When a Measure Becomes a Target",
     description: "Grades, likes and rankings promise objectivity. What do they hide?",
     text: [
       "We live in an era of relentless measurement. Students are evaluated through grades and standardized test scores, hospitals through waiting times, police forces through crime statistics, and teenagers, increasingly, through likes and followers. The appeal is understandable: numbers appear objective, comparable and transparent, offering a seemingly fair alternative to subjective judgment.",
@@ -4054,7 +4054,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-are-we-our-memories", level: "C2", stage: "teens", topic: "Psychology", title: "The Unreliable Archive",
+    id: "teens-are-we-our-memories", level: "C1", stage: "teens", topic: "Psychology", title: "The Unreliable Archive",
     description: "Your memories feel like recordings. Neuroscience suggests they are something far stranger.",
     text: [
       "Most of us intuitively regard memory as a kind of archive: experiences are recorded, stored and later retrieved, perhaps faded but essentially intact. Decades of research in psychology and neuroscience have thoroughly dismantled this metaphor. Memory, it turns out, is not reproductive but reconstructive. Each time we recall an event, we rebuild it from fragments, filling the gaps with expectations, later knowledge and the emotions of the present moment.",
@@ -4080,7 +4080,7 @@ READINGS.push(
     ]
   },
   {
-    id: "teens-the-science-of-nostalgia", level: "C2", stage: "teens", topic: "Psychology", title: "From Disease to Comfort: The Story of Nostalgia",
+    id: "teens-the-science-of-nostalgia", level: "C1", stage: "teens", topic: "Psychology", title: "From Disease to Comfort: The Story of Nostalgia",
     description: "Once considered a dangerous illness, nostalgia is now seen as a psychological resource.",
     text: [
       "In 1688, a Swiss medical student named Johannes Hofer coined a new term to describe a mysterious affliction he had observed among Swiss mercenaries serving far from home. Combining the Greek words nostos (homecoming) and algos (pain), he called it nostalgia. Its symptoms, he reported, included melancholy, insomnia, loss of appetite and, in severe cases, death. For roughly two centuries thereafter, nostalgia was treated as a serious medical condition, occasionally attributed to causes as improbable as damage to the eardrums from the constant clanging of cowbells in the Alps.",

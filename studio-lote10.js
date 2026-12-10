@@ -122,7 +122,7 @@ READINGS.push(
 
   /* MOVA Children */
   {
-    id: "my-school-bag", level: "Pre-A1", stage: "children", topic: "School", title: "My School Bag",
+    id: "my-school-bag", level: "A1", stage: "children", topic: "School", title: "My School Bag",
     description: "What is in Leo’s school bag? Let’s look inside.",
     text: [
       "Hello! I am Leo. This is my school bag. It is blue.",
@@ -203,7 +203,7 @@ READINGS.push(
     ]
   },
   {
-    id: "how-video-games-are-made", level: "B2", stage: "children", topic: "Technology", title: "How Video Games Are Made",
+    id: "how-video-games-are-made", level: "B1+", stage: "children", topic: "Technology", title: "How Video Games Are Made",
     description: "Behind every video game there are artists, writers, programmers and testers. Discover how it all comes together.",
     text: [
       "When you play your favorite video game, it is easy to forget that hundreds of people may have spent years creating it. Making a game is a complex process that combines art, storytelling, music and engineering.",
@@ -226,7 +226,7 @@ READINGS.push(
 
   /* MOVA Teens */
   {
-    id: "this-is-me", level: "Pre-A1", stage: "teens", topic: "People", title: "This Is Me",
+    id: "this-is-me", level: "A1", stage: "teens", topic: "People", title: "This Is Me",
     description: "Meet Daniela: her age, her city and the things she likes.",
     text: [
       "Hi! My name is Daniela. I am fourteen years old.",
@@ -335,7 +335,7 @@ READINGS.push(
     ]
   },
   {
-    id: "in-praise-of-boredom", level: "C2", stage: "teens", topic: "Philosophy", title: "In Praise of Boredom",
+    id: "in-praise-of-boredom", level: "C1", stage: "teens", topic: "Philosophy", title: "In Praise of Boredom",
     description: "We treat boredom as a problem to be solved instantly. What if it is, in fact, indispensable?",
     text: [
       "Of all the minor afflictions of modern life, boredom is perhaps the one we are most determined to eradicate. The moment a queue slows or a conversation falters, a hand reaches instinctively for a screen, as though a few seconds of unoccupied attention were intolerable.",
