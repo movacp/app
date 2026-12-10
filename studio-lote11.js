@@ -4872,10 +4872,9 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
   /* Dibujos para colorear */
   COLOR.length = 0;
   COLOR.push(
-    { id: "ddm-catrina", lang: "en", title: "La Catrina", desc: "A sweet Catrina with a big flowered hat and a bouquet of marigolds.", file: "color-ddm-catrina.png" },
-    { id: "ddm-sugar-skull", lang: "en", title: "Sugar Skull", desc: "A happy sugar skull framed by marigolds and candles.", file: "color-ddm-sugar-skull.png" },
-    { id: "ddm-mi-ofrenda", lang: "es", title: "Mi ofrenda", desc: "Una ofrenda con papel picado, veladoras, pan de muerto y flores.", file: "color-ddm-mi-ofrenda.png" },
-    { id: "ddm-xolo", lang: "es", title: "Xolo y el cempasúchil", desc: "Un xoloitzcuintle feliz con su corona de flores de cempasúchil.", file: "color-ddm-xolo.png" }
+    { id: "xm-snowman", lang: "en", title: "Snowman", desc: "A happy snowman with a gift, next to a decorated Christmas tree.", file: "color-xm-snowman.png" },
+    { id: "xm-reindeer", lang: "en", title: "Little Reindeer", desc: "A smiling reindeer with a scarf and a sleigh full of presents.", file: "color-xm-reindeer.png" },
+    { id: "xm-pinata", lang: "es", title: "Mi piñata navideña", desc: "Una piñata de estrella, papel picado y una canasta con dulces y fruta.", file: "color-xm-pinata.png" }
   );
   COLOR.forEach((c) => { c.svg = cimg(c.file, c.title + (c.lang === "es" ? " · dibujo para colorear" : " coloring page")); c.thumb = c.file.replace(".png", "-th.webp"); });
 
@@ -4903,7 +4902,7 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
 .ddm .d-rc .bd{padding:14px 18px 18px}.ddm .d-rc h3{font-size:21px;font-weight:800;line-height:1.1;margin:8px 0 6px}.ddm .d-rc p{margin:0;font-size:14px;color:var(--d-ink2);line-height:1.45}
 .ddm .d-tags{display:flex;gap:6px;flex-wrap:wrap}.ddm .d-tag{font-size:12px;font-weight:700;border-radius:999px;padding:4px 10px}
 .ddm .t-en{background:var(--d-lav);color:#3F2E9C}.ddm .t-es{background:#FFE0EE;color:#9B1F5E}.ddm .t-lv{background:#F2EFF8;color:var(--d-ink2)}.ddm .t-mari{background:#FFEAD1;color:#9A4A00}
-.ddm .d-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (min-width:640px){.ddm .d-g2.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.ddm .d-g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@media (min-width:640px){.ddm .d-g2.four{grid-template-columns:repeat(4,minmax(0,1fr))}.ddm .d-g2.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ddm .d-pc{display:block;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 var(--d-line),0 10px 30px rgba(54,40,120,.07)}
 .ddm .d-pc .th{aspect-ratio:1/1;display:grid;place-items:center}.ddm .d-pc .th svg{width:82%;height:auto}
 .ddm .d-pc .bd{padding:11px 13px 14px}.ddm .d-pc h3{font-size:15.5px;font-weight:800;line-height:1.15;margin-top:6px}
@@ -4988,6 +4987,8 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
       <div class="d-stories">${DDM.order.filter((k) => !st[k].es).map((k) => storyCard(st[k])).join("")}</div>
       <div class="d-sh"><h2>Lecturas en español</h2><span>Kids · Children · Teens</span></div>
       <div class="d-stories">${DDM.order.filter((k) => st[k].es).map((k) => storyCard(st[k])).join("")}</div>
+      <div class="d-sh"><h2>Print &amp; Color</h2><span>Coloring pages</span></div>
+      <div class="d-g2 three">${COLOR.map(colorCard).join("")}</div>
       <div class="d-sh"><h2>Play</h2><span>Sopas de letras</span></div>
       <div class="d-g2">
         <a class="d-pc" href="#/holidays/sopa/auto-en"><div class="th" style="background:#2A1F4E">${wsThumb(false)}</div><div class="bd"><div class="d-tags">${tag("English", "t-en")}</div><h3>Christmas WordSearch</h3></div></a>
@@ -5132,15 +5133,15 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
     const card = (c) => `<a class="d-pc d-cc" href="#/coloring/${c.id}"><div class="th"><img src="${IMG(c.thumb)}" alt="" loading="lazy"></div><div class="bd"><div class="d-tags">${tag(lbl(c), c.lang === "es" ? "t-es" : "t-en")}</div><h3>${esc(c.title)}</h3><span class="d-pbtn">${c.lang === "es" ? "Imprimir" : "Print"}</span></div></a>`;
     return { title: "Coloring Pages", html: `<div class="ddm">      <div class="d-wsh" style="margin-top:4px"><h1>Coloring Pages</h1></div>
       <p class="d-note" style="margin-top:0">Dibujos para colorear y sopas de letras de temporada, listos para imprimir en tamaño carta.</p>
-      <div class="d-sh"><h2>Día de Muertos</h2><span>4 dibujos</span></div>
-      <div class="d-g2 four">${COLOR.map(card).join("")}</div>
+      <div class="d-sh"><h2>Christmas · Navidad</h2><span>3 dibujos</span></div>
+      <div class="d-g2 three">${COLOR.map(card).join("")}</div>
       <div class="d-sh"><h2>WordSearch</h2><span>Con clave</span></div>
       <div class="d-links"><a href="#/wordsearch/ddm-en">Printable WordSearch · English</a><a href="#/wordsearch/ddm-es">Sopa de letras para imprimir</a></div></div>` };
   }
   function viewColorPage2(id) {
     const c = COLOR.find((x) => x.id === id);
     if (!c) return viewNotFound("We couldn’t find that coloring page.", "#/coloring", "Coloring Pages");
-    return { title: c.title, html: printHead("#/holidays", "Día de Muertos", [lbl(c), c.lang === "es" ? "Dibujo para colorear" : "Coloring page"], c.title, c.desc) + `
+    return { title: c.title, html: printHead("#/coloring", "Coloring Pages", [lbl(c), c.lang === "es" ? "Dibujo para colorear" : "Coloring page"], c.title, c.desc) + `
     <div class="wrap sheet-wrap"><div class="sheet color-sheet"><div class="sheet-top"><b>MOVA</b><span>Learning Studio</span></div><div class="sheet-name"><span>${c.lang === "es" ? "Nombre:" : "Name:"}</span><span>${c.lang === "es" ? "Fecha:" : "Date:"}</span></div><div class="art">${c.svg}</div></div></div>` };
   }
   function viewWsPrint2(id) {
@@ -5173,7 +5174,7 @@ window.__MOVA_SEASON = { WS, COLOR, buildWS, cimg, printHead };
   const prevRes2 = window.viewResources;
   window.viewResources = function () {
     const v = prevRes2();
-    v.html = v.html.replace("Dibujos para colorear y sopas de letras de Halloween para imprimir.", "Dibujos para colorear y sopas de letras de Día de Muertos para imprimir.");
+    v.html = v.html.replace("Dibujos para colorear y sopas de letras de Halloween para imprimir.", "Dibujos para colorear y sopas de letras de Navidad para imprimir.");
     return v;
   };
 })();
