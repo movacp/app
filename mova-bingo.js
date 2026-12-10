@@ -97,7 +97,7 @@
   var PICT = ["animals", "food", "clothes", "feelings", "jobs", "meals", "sports", "transport", "sea", "bugs", "halloween", "christmas", "school", "weather", "toys"];
   function tile(w, t) {
     if (!w) return "";
-    if (t.id === "christmas") return '<span class="bpic"><img src="bingo-img/xm-' + w.say.toLowerCase().replace(/ /g, "-") + '.webp" alt="" draggable="false"></span>';
+    if (t.id === "christmas") return '<span class="bpic cap"><img src="bingo-img/xm-' + w.say.toLowerCase().replace(/ /g, "-") + '.webp" alt="" draggable="false"><i' + (w.show.length > 9 ? ' class="l"' : '') + '>' + w.show + '</i></span>';
     if (PICT.indexOf(t.id) >= 0 && PIC[w.say]) return '<span class="bpic"><img src="bingo-img/' + PIC[w.say] + '.svg" alt="" draggable="false"><i>' + w.show.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</i></span>";
     if (t.kind === "color") return '<span class="bsw" style="background:' + w.hex + '"></span>';
     if (t.kind === "shape") { var c = SHC[t.words.indexOf(w) % SHC.length]; return '<svg viewBox="0 0 100 100" class="bshp" aria-hidden="true"><g fill="' + c + '" stroke="#1B2A55" stroke-width="3" stroke-linejoin="round">' + SHP[w.say] + "</g></svg>"; }
