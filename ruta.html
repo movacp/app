@@ -444,6 +444,8 @@ function route(){
   if(h[0]==="xv")return xvocab(h[1],h[2]);
   if(h[0]==="mix")return mix(h[1],h[2]);
   if(h[0]==="badges")return badges();
+  if(h[0]==="mqp"){window.__PRINT=1;return monthlyQuiz(h[1]);}
+  if(h[0]==="mep"){window.__PRINT=1;return moduleExam(h[1]);}
   if(h[0]==="mq")return monthlyQuiz(h[1]);
   if(h[0]==="ws"&&window.MovaBQ)return MovaBQ.ws(app,h[1],h[2]);
   if(h[0]==="me")return moduleExam(h[1]);
@@ -452,6 +454,31 @@ function route(){
 
 
 /* ---------- Monthly Quiz: lo arma la maestra en el panel (task "mq:<id>~st|lv|desde|hasta|n|temas") ---------- */
+/* v164: preguntas fijas por quiz (misma versión digital e impresa) e impresión del examen asignado */
+function withSeed(seed,fn){var o=Math.random,h=2166136261;String(seed).split("").forEach(function(c){h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;});var x=h||1;Math.random=function(){x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};try{return fn();}finally{Math.random=o;}}
+function examPrint(E){
+  var css='@page{size:letter;margin:.55in}body{background:#fff!important}.xp{font-family:Poppins,"Plus Jakarta Sans",sans-serif;color:#000;font-size:14px;max-width:760px;margin:0 auto}.xp .no{margin:0 0 16px;display:flex;gap:10px;flex-wrap:wrap}.xp .no button{font:inherit;font-weight:700;border:0;border-radius:14px;padding:12px 18px;background:#15192B;color:#fff}.xp .no button.s{background:#ECE9F3;color:#15192B}'+
+   '.xp .xhd{display:flex;align-items:center;gap:14px;border-bottom:2.5px solid #000;padding-bottom:10px}.xp .xhd img{width:52px;height:52px;border-radius:12px;filter:grayscale(1) contrast(1.2)}.xp .xhd .k{font-size:10.5px;letter-spacing:.22em;font-weight:700}.xp .xhd h1{font-family:Poppins,sans-serif;font-weight:800;margin:2px 0 0;font-size:25px;line-height:1.1}.xp .xhd small{display:block;font-size:12.5px}.xp .xhd .xsc{margin-left:auto;flex:none;width:auto;background:#fff;border:2px solid #000;border-radius:12px;padding:6px 14px;text-align:center;font-size:10px;letter-spacing:.15em;font-weight:700}.xp .xhd .xsc b{display:block;font-size:20px;letter-spacing:0;margin-top:2px}'+
+   '.xp .xnm{display:flex;gap:18px;font-size:13px;margin:12px 0 4px}.xp .xnm span{flex:1;border-bottom:1.5px solid #000;padding-bottom:3px}.xp .xh3{font-weight:700;font-size:15px;margin:18px 0 8px;border:2px solid #000;border-radius:12px;padding:6px 12px;display:flex;justify-content:space-between;page-break-after:avoid}.xp .xh3 small{font-weight:600;font-size:12px}'+
+   '.xp ol{margin:0;padding-left:24px}.xp li{margin:0 0 12px;line-height:1.5;page-break-inside:avoid}.xp .q{font-weight:600}.xp .op{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:5px}.xp .op span{white-space:normal}.xp .op i{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border:1.5px solid #000;border-radius:50%;font-size:11px;font-weight:700;margin-right:6px}'+
+   '.xp .rd,.xp .bq-read{border:1.5px solid #000;border-radius:12px;padding:10px 14px;margin:6px 0 10px;font-size:13.5px;line-height:1.6;page-break-inside:avoid}.xp .rd p,.xp .bq-read p{margin:6px 0}.xp .ls{font-size:11.5px;font-weight:700;letter-spacing:.08em;border:1.5px dashed #000;border-radius:999px;padding:1px 9px;margin-right:6px}.xp .lf{display:block;border-bottom:1.3px solid #000;height:28px}.xp li img{height:70px;display:block;margin:4px 0;filter:grayscale(1)}'+
+   '.xp .xkey{page-break-before:always}.xp .xkey li{margin-bottom:5px}.xp .xft{margin-top:14px;font-size:9.5px;letter-spacing:.2em;display:flex;justify-content:space-between;border-top:1px solid #000;padding-top:6px}@media print{.xp .no{display:none}}';
+  var L="abcd",secs=[],by={};E.items.forEach(function(q){if(!by[q.sec]){by[q.sec]=[];secs.push(q.sec);}by[q.sec].push(q);});
+  var tot=E.items.length,n=0,key=[],lastPre="";
+  var body=secs.map(function(sn,si){var arr=by[sn];return '<div class="xh3"><span>'+String.fromCharCode(65+si)+' · '+esc(sn)+'</span><small>'+arr.length+' pts</small></div>'+
+    (E.passage&&sn==="Reading"?'<div class="rd"><b>'+esc(E.passage.t||"")+'</b>'+[].concat(E.passage.p||[]).map(function(p){return "<p>"+esc(p)+"</p>";}).join("")+'</div>':'')+
+    '<ol start="'+(n+1)+'">'+arr.map(function(q){n++;var pre="";if(q.pre&&q.pre!==lastPre){pre=q.pre;lastPre=q.pre;}
+      if(q.px){var sTxt=typeof q.px.s==="string"?q.px.s:"";var w=sTxt.replace(/[.?!]$/,"").split(" "),sh=w.slice().sort(function(a,b){return a.length-b.length||a.localeCompare(b);});if(sTxt&&sh.join(" ")===w.join(" "))sh.reverse();key.push([n,sTxt||"(revisar en clase)"]);
+        return '<li>'+pre+'<div class="q">'+esc(q.q)+'</div>'+(sTxt?'<div style="margin-top:4px">'+esc(sh.join("  /  "))+'</div>':'')+'<span class="lf"></span></li>';}
+      key.push([n,(q.ci>=0?L[q.ci]+") "+q.opts[q.ci]:"")+(q.say?'   · Teacher reads: "'+q.say+'"':'')]);
+      return '<li>'+pre+(q.img?'<img src="'+esc(q.img)+'" alt="">':'')+'<div class="q">'+(q.say?'<span class="ls">LISTEN</span>':'')+esc(q.q)+'</div><div class="op">'+q.opts.map(function(o,j){return '<span><i>'+L[j]+'</i>'+esc(o)+'</span>';}).join("")+'</div></li>';}).join("")+'</ol>';}).join("");
+  app.innerHTML='<div class="xp"><style>'+css+'</style><div class="no"><button id="xpP">Imprimir / Guardar PDF</button><button class="s" onclick="history.back()">Regresar</button></div>'+
+   '<div class="xhd"><img src="icon-192.png" alt=""><div><div class="k">'+esc(E.kind.toUpperCase())+' · MOVA</div><h1>'+esc(E.title)+'</h1><small>'+esc(E.sub)+'</small></div><div class="xsc">SCORE<b>____ / '+tot+'</b></div></div>'+
+   '<div class="xnm"><span>Name:</span><span style="flex:.45">Date:</span></div>'+body+
+   '<div class="xft"><span>MOVA Centro Pedagógico</span><span>'+esc(E.kind)+'</span></div>'+
+   '<div class="xkey"><div class="xhd"><div><div class="k">FOR THE TEACHER</div><h1>Answer key</h1><small>'+esc(E.title+" · "+E.sub)+(E.code?' · Class code '+E.code:'')+'</small></div></div><ol style="margin-top:14px">'+key.map(function(k){return '<li value="'+k[0]+'">'+esc(k[1])+'</li>';}).join("")+'</ol></div></div>';
+  var shEl=document.getElementById("sheet");if(!shEl){shEl=document.createElement("div");shEl.id="sheet";document.body.appendChild(shEl);}shEl.innerHTML=app.innerHTML;
+  document.getElementById("xpP").onclick=function(){window.print();};window.scrollTo(0,0);setTimeout(function(){try{window.print();}catch(e){}},700);}
 var MQ_CSS=0;
 /* Código de clase: uno por semana (fecha de apertura), igual para todos los quizzes de esa semana */
 function mqCode(d){var h=7919;String(d||"").concat("·MOVA·aula").split("").forEach(function(c){h=(h*31+c.charCodeAt(0))%1000003;});return String(1000+h%9000);}
@@ -461,13 +488,14 @@ function monthlyQuiz(id){
   var st=pk[0],lv=pk[1],from=pk[2],to=pk[3],N=+pk[4]||12,ids=(pk[5]||"").split(",").filter(Boolean);
   var BOOK=st==="book"&&window.MovaBQ,bu=BOOK?String(pk[5]||"").split("-"):null,bc=BOOK?pk[6]:"";
   var BKEY=lv,ES=!!(BOOK&&MovaBQ.lang&&MovaBQ.lang(lv)==="es"),TX=function(en,es){return ES?es:en;},LOC=ES?"es-MX":"en-US";
-  if(BOOK){var BL=MovaBQ.label(lv,bu[0],bu[1]||bu[0]),BQS=MovaBQ.quiz(lv,bu[0],bu[1]||bu[0],bc);lv=BL.units;}
+  if(BOOK){var BL=MovaBQ.label(lv,bu[0],bu[1]||bu[0]),BQS=withSeed("mq"+id,function(){return MovaBQ.quiz(lv,bu[0],bu[1]||bu[0],bc);});lv=BL.units;}
   var TT=BOOK?(MovaBQ.secOf?MovaBQ.secOf(BKEY):MovaBQ.SEC).filter(function(x){return BQS.some(function(q){return q.t===x[1];});}).map(function(x){return {t:x[1]};}):ids.map(function(x){var f=findTopic(x);return f&&f.t;}).filter(Boolean);
   var MN=ES?["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"]:["January","February","March","April","May","June","July","August","September","October","November","December"];
   var dd=function(x){return new Date(x+"T12:00:00");},fmt=function(x){return dd(x).toLocaleDateString(LOC,{weekday:"short",month:"short",day:"numeric"});};
   var title=ES?("Quiz de "+(to?MN[dd(to).getMonth()]:"mes")):((to?MN[dd(to).getMonth()]:"Monthly")+" Quiz"),name=BOOK?BL.book:STG[st]?STG[st].name:"",KEY="mova_mq_"+id;
   var bk=back("./#/",TX("Home","Inicio"));if(ES)bk=bk.replace("Back to","Regresar a");
   if(!TT.length){app.innerHTML=bk+'<div class="card"><h2>'+TX('Quiz not found','No encontramos el quiz')+'</h2><p>'+TX('Ask your teacher to assign it again.','Pide a tu maestra que lo asigne otra vez.')+'</p></div>';return;}
+  if(window.__PRINT){window.__PRINT=0;return examPrint({kind:"Monthly Quiz",title:title,sub:name+" · "+lv,code:mqCode(from),items:withSeed("mq"+id,mkQs).map(function(q){return {sec:q.t,q:q.q,pre:q.pre||"",opts:(q.o||[]).map(function(o){return o.x;}),ci:(q.o||[]).findIndex(function(o){return o.ok;}),say:q.lis?q.say:"",px:q.px||null};})});}
   var head='<section class="mqh"><span class="rg"></span><span class="k">MONTHLY QUIZ</span><h2>'+esc(title)+'</h2><p>'+esc(name+" · "+lv)+'</p><div class="ch"><span>'+TX('Open ','Abre ')+esc(dd(from).toLocaleDateString(LOC,{month:"short",day:"numeric"}))+'–'+esc(dd(to).getDate())+'</span><span class="pk">'+TX('Due ','Cierra el ')+esc(dd(to).toLocaleDateString(LOC,{weekday:"long"}))+'</span></div></section>';
   var saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
   if(saved)return result(saved);
@@ -477,9 +505,9 @@ function monthlyQuiz(id){
   if(!user()&&!window.MovaAuth&&(window.__authWait=(window.__authWait||0)+1)<40){setTimeout(route,150);return;}
   if(!user()){app.innerHTML=bk+head+'<div class="mqn">'+TX('Sign in with your MOVA account to take the quiz.','Inicia sesión con tu cuenta MOVA para presentar el quiz.')+'</div><button class="cta" id="lg">'+TX('Sign in','Iniciar sesión')+'</button>';document.getElementById("lg").onclick=function(){try{MovaAuth.login();}catch(e){}};return;}
   /* preguntas: se reparten entre los temas elegidos */
-  var pools=TT.map(function(t){return shuffle((t.q||[]).filter(function(q){return q[1]&&q[1].length>1;}).map(function(q){return {t:t.t,q:q[0],o:shuffle(q[1].map(function(x,i){return {x:x,ok:i===q[2]};})),right:q[1][q[2]],why:q[3],say:q[4]};}).concat(window.MovaPX?(t.px||[]).map(function(it){return {t:t.t,px:it,q:MovaPX.title(it)};}):[]));});
-  var qs=[],k=0,guard=0;while(qs.length<N&&guard<500){var P=pools[k%pools.length];if(P.length)qs.push(P.shift());k++;guard++;if(pools.every(function(p){return !p.length;}))break;}
-  qs=shuffle(qs);if(BOOK)qs=BQS;
+  function mkQs(){var pools=TT.map(function(t){return shuffle((t.q||[]).filter(function(q){return q[1]&&q[1].length>1;}).map(function(q){return {t:t.t,q:q[0],o:shuffle(q[1].map(function(x,i){return {x:x,ok:i===q[2]};})),right:q[1][q[2]],why:q[3],say:q[4]};}).concat(window.MovaPX?(t.px||[]).map(function(it){return {t:t.t,px:it,q:MovaPX.title(it)};}):[]));});
+  var qs=[],k=0,guard=0;while(qs.length<N&&guard<500){var P=pools[k%pools.length];if(P.length)qs.push(P.shift());k++;guard++;if(pools.every(function(p){return !p.length;}))break;} return BOOK?BQS:shuffle(qs);}
+  var qs=withSeed("mq"+id,mkQs);
   app.innerHTML=bk+head+'<div class="mqs"><div><b>'+qs.length+'</b><span>'+TX('questions','preguntas')+'</span></div><div><b>'+Math.max(10,Math.round(qs.length*1.2))+'</b><span>'+TX('minutes','minutos')+'</span></div><div><b>1</b><span>'+TX('try','intento')+'</span></div></div><div class="mqt"><h3>'+(BOOK?TX('Your quiz has '+TT.length+' parts','Tu quiz tiene '+TT.length+' partes'):'This month&#39;s topics')+'</h3><ul>'+TT.map(function(t){var n=BOOK?qs.filter(function(q){return q.t===t.t;}).length:0;return '<li><i></i>'+esc(t.t)+(BOOK?'<span style="margin-left:auto;font-size:12.5px;color:var(--muted)">'+n+TX(' question',' pregunta')+(n===1?'':'s')+'</span>':'')+'</li>';}).join("")+'</ul></div><div class="mqn">'+TX('Do it in class with your teacher. There is no Remember button and no hints. Do your best!','Hazlo en clase con tu maestra. No hay botón Remember ni pistas. ¡Da lo mejor de ti!')+'</div><label for="mqc" style="display:block;font-weight:800;font-size:14px;margin:0 2px 6px">'+TX('Class code','Código de clase')+'</label><input class="tin" id="mqc" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="'+TX('Your teacher will tell you','Te lo dice tu maestra')+'" style="text-align:center;font-size:20px;letter-spacing:.3em;margin-bottom:6px"><p id="mqe" style="color:#C2185B;font-weight:700;font-size:13px;margin:0 2px 10px;min-height:16px"></p><button class="cta" id="go">'+TX('Start my quiz →','Empezar mi quiz →')+'</button>';
   var goQ=function(){var v=(document.getElementById("mqc").value||"").replace(/\D/g,"");if(v!==mqCode(from)){document.getElementById("mqe").textContent=v?TX("That code is not right. Ask your teacher.","Ese código no es correcto. Pregúntale a tu maestra."):TX("Type the class code your teacher gives you.","Escribe el código de clase que te da tu maestra.");return;}run(0);};
   document.getElementById("go").onclick=goQ;document.getElementById("mqc").onkeydown=function(e){if(e.key==="Enter")goQ();};
@@ -559,6 +587,7 @@ function moduleExam(id){
   if(!TT.length){wrap(bk+'<div class="card"><h2>Exam not found</h2><p>Ask your teacher to assign it again.</p></div>');return;}
   var S=null;try{S=JSON.parse(localStorage.getItem(KEY)||"null");}catch(e){}
   var save=function(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}};
+  if(window.__PRINT){window.__PRINT=0;var S0=S;return meLoadReadings(function(){withSeed("me"+id,build);var P=S;S=S0;examPrint({kind:"Module Exam",title:"Module "+mod+" Exam",sub:name+" · "+lv+(PER?" · "+PER:""),passage:P.rd?{t:P.rd.t,p:P.rd.p}:null,items:[].concat(P.parts[0],P.parts[1],P.parts[2]).map(function(q){return {sec:/^Vocabulary/.test(q.t)?"Vocabulary":q.t==="Reading"?"Reading":"Grammar",q:q.q,opts:q.o,ci:q.c,say:q.say||"",img:q.img||""};})});});}
   if(S&&S.done)return receipt();
   var today=new Date(),td=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
   var info=function(msg){wrap(bk+TOP+'<div class="mxt"><span>Module '+esc(mod)+' · '+esc(PER)+'</span><h1>Module Exam</h1><p>'+esc(name+" · "+lv)+'</p></div><div class="mxr"><b>Notice</b>'+msg+'</div>');};
@@ -566,7 +595,7 @@ function moduleExam(id){
   if(to&&td>to&&!(S&&S.parts))return info('The Module Exam closed on <b>'+esc(fmt(to))+'</b>. Talk to your teacher.');
   if(!user()&&!window.MovaAuth&&(window.__authWait=(window.__authWait||0)+1)<40){setTimeout(route,150);return;}
   if(!user()){info('Sign in with your MOVA account to take the Module Exam.');return;}
-  meLoadReadings(function(){if(S&&S.parts)return resume();build();cover();});
+  meLoadReadings(function(){if(S&&S.parts)return resume();withSeed("me"+id,build);cover();});
 
   /* ----- armar las 3 partes ----- */
   function build(){
