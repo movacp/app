@@ -193,6 +193,11 @@ window.openReport=function(s, rows){
   w.innerHTML=`<div class="sheet" role="dialog" aria-modal="true" style="max-height:92vh;overflow:auto"><button class="x" aria-label="Cerrar">×</button>
     <h2>Boleta mensual</h2><p class="sub">${e(s.full_name)}</p>
     <label class="f" for="bMonth">Mes</label><select class="in" id="bMonth">${opts.map(([y,m],i)=>`<option value="${y}-${m}" ${i===0?"selected":""}>${MESES[m]} ${y}</option>`).join("")}</select>
+    <label class="f">Examen que se toma en cuenta</label>
+    <div class="bOnly" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <label style="display:flex;gap:8px;align-items:center;border:1.5px solid #D9DCEB;border-radius:14px;padding:10px 12px;font-weight:600;font-size:13.5px;cursor:pointer"><input type="radio" name="bOnly" value="dw" checked> Digital y escrito</label>
+      <label style="display:flex;gap:8px;align-items:center;border:1.5px solid #D9DCEB;border-radius:14px;padding:10px 12px;font-weight:600;font-size:13.5px;cursor:pointer"><input type="radio" name="bOnly" value="w"> Solo escrito</label>
+    </div>
     <label class="f" for="bW">Calificación del quiz escrito</label><input class="in" id="bW" inputmode="decimal" placeholder="Ej. 9.7 o 97">
     <p class="sub" style="margin:6px 2px 0;font-size:12.5px">En la boleta dirá: «${WRITTEN_TXT}».</p>
     <details style="margin-top:8px"><summary style="cursor:pointer;font-weight:700;font-size:14px">Speaking (opcional)</summary>
@@ -215,12 +220,14 @@ window.openReport=function(s, rows){
   const ym=()=>$w("#bMonth").value.split("-").map(Number);
   const fill=async()=>{ const [y,mo]=ym(); msg.className="msg"; msg.textContent="Cargando…";
     cur=await evLoad(s,y,mo); const v=cur.ev||{};
+    w.querySelectorAll('input[name="bOnly"]').forEach(r=>{ r.checked = r.value===(v.ow?"w":"dw"); });
     $w("#bW").value=v.w!=null?v.w:""; $w("#bN").value=v.n||""; $w("#bS").value=v.sp||""; $w("#bSc").value=v.spc||"";
     const nx=getNext(y,mo); $w("#bNt").value=nx.t; $w("#bNd").value=nx.d; $w("#bNx").value=nx.x;
     msg.textContent=(cur.ev?"Datos guardados de este mes cargados. ":"")+(cur.bp?"":"Para que salgan los temas del libro, registre en Libros las unidades vistas este mes."); };
   $w("#bMonth").onchange=fill; fill();
   const read=()=>{ let wv=String($w("#bW").value).replace(",",".").trim(), wn=parseFloat(wv); if(!isNaN(wn)&&wn>10) wn=wn/10;
-    return {w:isNaN(wn)?null:Math.round(wn*10)/10, n:$w("#bN").value.trim(), sp:$w("#bS").value, spc:$w("#bSc").value.trim()}; };
+    const ow=(w.querySelector('input[name="bOnly"]:checked')||{}).value==="w";
+    return {ow:ow, w:isNaN(wn)?null:Math.round(wn*10)/10, n:$w("#bN").value.trim(), sp:$w("#bS").value, spc:$w("#bSc").value.trim()}; };
   $w("#bGo").onclick=async function(){
     const [y,mo]=ym(), o=read(), b=this; b.disabled=true; msg.className="msg"; msg.textContent="Guardando…";
     setNext(y,mo,{t:$w("#bNt").value.trim(),d:$w("#bNd").value.trim(),x:$w("#bNx").value.trim()});
@@ -249,7 +256,7 @@ function buildBoleta(s, all, y, mo, ev, cur, nx){
   const fd=d=>new Date(d).toLocaleDateString("es-MX",{day:"numeric",month:"short"});
   const pct=x=>x.done&&x.done.total?Math.round(x.done.score/x.done.total*100):null;
   /* Quiz digital */
-  const mq=rows.filter(r=>r.activity==="monthly-quiz"&&r.total).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0]||null;
+  const mq=ev.ow?null:rows.filter(r=>r.activity==="monthly-quiz"&&r.total).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at))[0]||null;
   const dg=mq?Math.round(mq.score/mq.total*100)/10:null;
   /* Desglose del quiz escrito: "Grammar 8/8, Vocabulary 8/8…" */
   const wby={}; String(ev.wb||"").replace(/([A-Za-zÁÉÍÓÚáéíóúñÑ&][A-Za-zÁÉÍÓÚáéíóúñÑ& ]*?)\s*:?\s*(\d+)\s*\/\s*(\d+)/g,(_,k,a,b)=>{ k=k.trim(); k=k.charAt(0).toUpperCase()+k.slice(1); wby[k]=[+a,+b]; return ""; });
