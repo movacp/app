@@ -2018,9 +2018,26 @@ function drawExams(){
   box.innerHTML=chips+`<div class="tks"><div style="background:#E5E9FF"><b>${list.length}</b><span>Exámenes</span></div><div style="background:#ECFBC8"><b>${dn}</b><span>Contestados</span></div><div style="background:#FFE6F2"><b>${tot-dn}</b><span>Pendientes</span></div></div>`+
     (list.length?list.map(card).join(""):`<p class="sub" style="padding:16px 4px">No hay exámenes en este periodo. Créelos con los botones de arriba.</p>`);
   box.querySelectorAll("[data-exf]").forEach(b=>b.onclick=()=>{ exF=b.dataset.exf; drawExams(); });
+  { const pb=document.createElement("button"); pb.className="exed exp"; pb.style.cssText="width:100%;margin:4px 0 12px;padding:12px;font-size:14.5px"; pb.textContent="Imprimir varios exámenes en un archivo"; pb.onclick=exPrintMany; box.prepend(pb); }
   box.querySelectorAll("[data-exed]").forEach(b=>b.onclick=()=>exEditDates(G[b.dataset.exed]));
   box.querySelectorAll("[data-exprint]").forEach(b=>b.onclick=()=>exPrint(b.dataset.exprint));
   box.querySelectorAll("[data-exa]").forEach(r=>r.onclick=()=>{ const [k,i]=r.dataset.exa.split(/\|(?=\d+$)/), o=G[k], x=o&&o.st[+i]; if(x) openAnswers(x.s,x.t,x.done); });
+}
+
+/* v167: varios exámenes pendientes en un solo PDF (Monthly Quiz, Module Exam y Lectoescritura) */
+function exPrintMany(){
+  const hoy=new Date().toISOString().slice(0,10), L=[];
+  (tkCache||[]).forEach(g=>g.items.forEach(x=>{ const k=String(x.t.task||""); if(!/^(m[qe]|lq):/.test(k)||x.done) return;
+    const p=(k.split("~")[1]||"").split("|"), b=/^lq:/.test(k)?p[1]:p[3]; if(b&&b<hoy) return;
+    L.push({k,n:g.s.full_name,t:String(x.t.title||"").replace(/ · due .*$/,"").replace(/ · by .*$/,"")}); }));
+  L.sort((a,b)=>a.n.localeCompare(b.n,"es"));
+  if(!L.length){ openModal(`<button class="x" aria-label="Cerrar">×</button><h2>Imprimir exámenes</h2><p class="sub">No hay exámenes pendientes por presentar.</p>`); return; }
+  openModal(`<button class="x" aria-label="Cerrar">×</button><h2>Imprimir exámenes</h2><p class="sub">Marque los que quiere en el archivo. Cada examen sale con el nombre del alumno y al final van las claves de respuestas.</p>
+    <div style="display:flex;flex-direction:column;gap:6px;max-height:50vh;overflow:auto;background:#F7F5FB;border-radius:14px;padding:10px 12px;margin:10px 0">${L.map((x,i)=>`<label style="display:flex;gap:10px;align-items:flex-start;font-size:13.5px;cursor:pointer"><input type="checkbox" data-pm="${i}" checked style="margin-top:3px"><span><b>${esc(x.n)}</b><br><small style="color:#5B6078">${esc(x.t)}</small></span></label>`).join("")}</div>
+    <button class="btn btn-primary btn-full" id="pmGo">Imprimir seleccionados</button>`);
+  $("#pmGo").onclick=()=>{ const J=[...document.querySelectorAll("[data-pm]")].filter(c=>c.checked).map(c=>{ const x=L[+c.dataset.pm]; return {k:x.k,n:x.n}; });
+    if(!J.length) return; const b64=btoa(unescape(encodeURIComponent(JSON.stringify(J))));
+    window.open("ruta.html?jobs="+encodeURIComponent(b64)+"#/xprint","_blank"); closeModal(); };
 }
 
 /* v164: imprimir el mismo examen que se asignó en digital (Monthly Quiz o Module Exam) */
