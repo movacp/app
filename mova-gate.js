@@ -96,6 +96,7 @@
     var h = a.getAttribute("href") || "";
     if (/^(https?:|mailto:|tel:)/.test(h) && !/heymova\.mx/.test(h)) return;
     if (/aviso-privacidad/.test(h)) return;
+    if (/admin\.html/.test(h) || a.classList.contains("mvt-link")) return; /* v165: el acceso de maestras siempre abre el panel */
     var k = h.indexOf("#/") === 0 ? h.slice(2).split("/")[0] : (h === "#" || h === "" ? null : "x");
     if (k === null || OPEN_ROUTES[k]) return;
     e.preventDefault(); e.stopPropagation(); sheet();
